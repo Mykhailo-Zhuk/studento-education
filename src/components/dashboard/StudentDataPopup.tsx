@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { X, ChevronLeft, Loader2, AlertTriangle } from "lucide-react";
+import { X, ChevronLeft, Loader2, AlertTriangle, CheckCircle2 } from "lucide-react";
 import type {
   Homework,
   Lesson,
@@ -48,14 +48,14 @@ function parseInline(text: string): React.ReactNode {
       return (
         <code
           key={i}
-          className="bg-white/10 text-white/90 px-1.5 py-0.5 rounded text-[12px] font-mono"
+          className="bg-surface-container text-primary px-1.5 py-0.5 rounded text-[12px] font-mono"
         >
           {part.slice(1, -1)}
         </code>
       );
     if (part.startsWith("**") && part.endsWith("**"))
       return (
-        <strong key={i} className="font-semibold">
+        <strong key={i} className="font-semibold text-text-primary">
           {part.slice(2, -2)}
         </strong>
       );
@@ -91,7 +91,7 @@ function MarkdownContent({ text }: { text: string }) {
         nodes.push(
           <pre
             key={`code-${i}`}
-            className="bg-white/10 rounded-lg p-3 text-[12px] font-mono overflow-x-auto my-2 whitespace-pre-wrap text-white/90"
+            className="bg-surface-container border border-border-light rounded-lg p-3 text-[12px] font-mono overflow-x-auto my-2 whitespace-pre-wrap text-text-primary"
           >
             {codeLines.join("\n")}
           </pre>,
@@ -112,25 +112,25 @@ function MarkdownContent({ text }: { text: string }) {
       nodes.push(<div key={i} className="h-1" />);
     } else if (t.startsWith("### ")) {
       nodes.push(
-        <h3 key={i} className="text-[15px] font-semibold text-white mt-4 mb-1">
+        <h3 key={i} className="text-[15px] font-semibold text-text-primary mt-4 mb-1">
           {t.slice(4)}
         </h3>,
       );
     } else if (t.startsWith("## ")) {
       nodes.push(
-        <h2 key={i} className="text-[16px] font-bold text-white mt-5 mb-1.5">
+        <h2 key={i} className="text-[16px] font-semibold text-text-primary mt-5 mb-1.5">
           {t.slice(3)}
         </h2>,
       );
     } else if (t.startsWith("# ")) {
       nodes.push(
-        <h1 key={i} className="text-[18px] font-bold text-white mt-5 mb-2">
+        <h1 key={i} className="text-[18px] font-semibold text-text-primary mt-5 mb-2">
           {t.slice(2)}
         </h1>,
       );
     } else if (/^[-*] /.test(t)) {
       nodes.push(
-        <div key={i} className="flex gap-2 pl-2 text-white/85">
+        <div key={i} className="flex gap-2 pl-2 text-[14px] text-text-secondary">
           <span className="text-text-muted shrink-0 mt-0.5">•</span>
           <span>{parseInline(t.slice(2))}</span>
         </div>,
@@ -139,14 +139,16 @@ function MarkdownContent({ text }: { text: string }) {
       const m = t.match(/^(\d+)\. (.*)/);
       if (m)
         nodes.push(
-          <div key={i} className="flex gap-2 pl-2 text-white/85">
-            <span className="text-text-muted shrink-0 min-w-6">{m[1]}.</span>
+          <div key={i} className="flex gap-2 pl-2 text-[14px] text-text-secondary">
+            <span className="font-mono-tabular text-text-muted shrink-0 min-w-6">
+              {m[1]}.
+            </span>
             <span>{parseInline(m[2])}</span>
           </div>,
         );
     } else {
       nodes.push(
-        <p key={i} className="text-[14px] leading-relaxed text-white/85">
+        <p key={i} className="text-[14px] leading-relaxed text-text-secondary">
           {parseInline(t)}
         </p>,
       );
@@ -205,33 +207,34 @@ function HomeworkDetailView({
 
   return (
     <>
-      <div className="flex items-center gap-3 px-6 pt-5 pb-4 border-b border-white/10 shrink-0">
+      <div className="flex items-center gap-3 px-6 pt-5 pb-4 border-b border-border-light shrink-0">
         <button
           onClick={onBack}
-          className="p-1.5 rounded-lg text-text-muted hover:text-white hover:bg-white/10 transition-colors"
+          aria-label="Back"
+          className="p-1.5 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-container transition-colors cursor-pointer"
         >
           <ChevronLeft size={18} />
         </button>
         <div className="flex-1 min-w-0">
-          <h3 className="text-white text-[16px] font-bold truncate">
+          <h3 className="text-text-primary text-[16px] font-semibold truncate">
             {homework.title}
           </h3>
-          <p className="text-text-muted text-[12px] mt-0.5">
+          <p className="font-mono-tabular text-text-muted text-[12px] mt-0.5">
             {new Date(homework.date).toLocaleDateString()} · {homework.type}
           </p>
         </div>
       </div>
 
       {fetchStatus === "loaded" && files.length > 0 && (
-        <div className="flex border-b border-white/10 px-2 shrink-0">
+        <div className="flex border-b border-border-light px-3 shrink-0 bg-surface-container-low">
           {files.map((f) => (
             <button
               key={f.name}
               onClick={() => setActiveFile(f.name)}
-              className={`px-4 py-2.5 text-[14px] font-medium border-b-2 transition-colors ${
+              className={`px-4 py-2.5 text-[14px] font-medium border-b-2 transition-colors cursor-pointer ${
                 activeFile === f.name
                   ? "border-primary text-primary"
-                  : "border-transparent text-text-muted hover:text-white"
+                  : "border-transparent text-text-muted hover:text-text-primary"
               }`}
             >
               {fileTabLabel(f.name)}
@@ -250,7 +253,7 @@ function HomeworkDetailView({
         {fetchStatus === "error" && (
           <div className="flex flex-col items-center py-10 gap-3 text-center">
             <AlertTriangle size={24} className="text-warning" />
-            <p className="text-[14px] font-semibold text-white">
+            <p className="text-[14px] font-semibold text-text-primary">
               Content not found
             </p>
             <p className="text-[12px] text-text-muted max-w-xs">{errorMsg}</p>
@@ -312,7 +315,7 @@ export default function StudentDataPopup({
     title = `Homework (${data.homework.length})`;
     content =
       data.homework.length > 0 ? (
-        <div className="space-y-2">
+        <div className="divide-y divide-border-light border border-border-light rounded-xl overflow-hidden bg-white dark:bg-surface-gray-dark">
           {[...data.homework]
             .sort(
               (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
@@ -323,27 +326,27 @@ export default function StudentDataPopup({
                 <button
                   key={hw.id}
                   onClick={() => setSelectedHomework(hw)}
-                  className="w-full text-left bg-white/5 rounded-lg p-3 hover:bg-white/10 transition-colors group"
+                  className="w-full text-left p-3.5 hover:bg-surface-container-low transition-colors group cursor-pointer"
                 >
-                  <div className="flex items-center justify-between mb-1">
-                    <h4 className="text-white font-semibold text-[16px]">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <h4 className="text-text-primary font-medium text-[15px]">
                       {hw.title}
                     </h4>
                     <span
-                      className={`text-[13px] px-2 py-0.5 rounded-full shrink-0 ml-2 ${
+                      className={`text-[12px] font-medium px-2.5 py-0.5 rounded-full shrink-0 ${
                         isCompleted
-                          ? "bg-success/20 text-success"
-                          : "bg-error/20 text-error"
+                          ? "bg-success-light text-success"
+                          : "bg-error-light text-error"
                       }`}
                     >
-                      {isCompleted ? "Done" : "Failed"}
+                      {isCompleted ? "Done" : "Missing"}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <p className="text-text-muted text-[14px]">
+                    <p className="font-mono-tabular text-text-muted text-[13px]">
                       {new Date(hw.date).toLocaleDateString()} · {hw.type}
                     </p>
-                    <span className="text-primary text-[14px] opacity-0 group-hover:opacity-100 transition-opacity shrink-0 ml-2">
+                    <span className="text-primary text-[13px] font-medium opacity-0 group-hover:opacity-100 transition-opacity shrink-0 ml-2">
                       View →
                     </span>
                   </div>
@@ -358,31 +361,32 @@ export default function StudentDataPopup({
     title = `Lessons (${data.lessons.length})`;
     content =
       data.lessons.length > 0 ? (
-        <div className="space-y-2">
+        <div className="divide-y divide-border-light border border-border-light rounded-xl overflow-hidden bg-white dark:bg-surface-gray-dark">
           {[...data.lessons]
             .sort(
               (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
             )
             .map((lesson) => (
-              <div key={lesson.id} className="bg-white/5 rounded-lg p-3">
-                <h4 className="text-white font-semibold text-[16px] mb-1">
+              <div key={lesson.id} className="p-3.5">
+                <h4 className="text-text-primary font-medium text-[15px] mb-1">
                   {lesson.title}
                 </h4>
-                <p className="text-text-muted text-[14px]">
+                <p className="font-mono-tabular text-text-muted text-[13px]">
                   {new Date(lesson.date).toLocaleDateString()} · {lesson.hours}h
                   · {lesson.type}
                 </p>
-                <div className="flex items-center justify-between mt-1">
-                  <p className="text-text-muted text-[14px]">
-                    Status: {lesson.status}
-                  </p>
+                <div className="flex items-center justify-between mt-1.5">
+                  <span className="text-[12px] font-medium px-2 py-0.5 rounded-md bg-surface-container text-text-secondary">
+                    {lesson.status}
+                  </span>
                   {lesson.youtube_url && (
                     <a
                       href={lesson.youtube_url}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="text-red-400 hover:text-red-300 transition-colors"
+                      aria-label={`Watch ${lesson.title} on YouTube`}
+                      className="text-error hover:opacity-80 transition-opacity"
                     >
                       <svg
                         width="18"
@@ -402,59 +406,73 @@ export default function StudentDataPopup({
         <p className="text-text-muted text-[14px]">No lessons yet</p>
       );
   } else if (type === "group") {
-    title = "Group Information";
+    title = "Cohort details";
     content = data.group ? (
-      <div className="space-y-3">
-        <div>
-          <p className="text-text-muted text-[12px]">Group Name</p>
-          <p className="text-white font-semibold">{data.group.name}</p>
+      <dl className="divide-y divide-border-light border border-border-light rounded-xl bg-white dark:bg-surface-gray-dark overflow-hidden">
+        <div className="px-4 py-3">
+          <dt className="text-text-muted text-[12px]">Cohort name</dt>
+          <dd className="text-text-primary font-semibold text-[15px] mt-0.5">
+            {data.group.name}
+          </dd>
         </div>
-        <div>
-          <p className="text-text-muted text-[12px]">Type</p>
-          <p className="text-white">{data.group.type}</p>
+        <div className="px-4 py-3">
+          <dt className="text-text-muted text-[12px]">Track</dt>
+          <dd className="text-text-primary text-[14px] mt-0.5">{data.group.type}</dd>
         </div>
-        <div>
-          <p className="text-text-muted text-[12px]">Status</p>
-          <p className="text-white capitalize">{data.group.status}</p>
+        <div className="px-4 py-3">
+          <dt className="text-text-muted text-[12px]">Status</dt>
+          <dd className="text-text-primary text-[14px] capitalize mt-0.5">
+            {data.group.status}
+          </dd>
         </div>
         {data.group.schedule_time && (
-          <div>
-            <p className="text-text-muted text-[12px]">Schedule</p>
-            <p className="text-white">{data.group.schedule_time}</p>
+          <div className="px-4 py-3">
+            <dt className="text-text-muted text-[12px]">Schedule</dt>
+            <dd className="text-text-primary text-[14px] mt-0.5">
+              {data.group.schedule_time}
+            </dd>
           </div>
         )}
-      </div>
+      </dl>
     ) : (
-      <p className="text-text-muted text-[14px]">No group information</p>
+      <p className="text-text-muted text-[14px]">No cohort information</p>
     );
   } else if (type === "students") {
-    title = "Student Information";
+    title = "Student profile";
     content = (
-      <div className="space-y-3">
-        <div>
-          <p className="text-text-muted text-[12px]">Name</p>
-          <p className="text-white font-semibold">{data.student.name}</p>
+      <dl className="divide-y divide-border-light border border-border-light rounded-xl bg-white dark:bg-surface-gray-dark overflow-hidden">
+        <div className="px-4 py-3">
+          <dt className="text-text-muted text-[12px]">Name</dt>
+          <dd className="text-text-primary font-semibold text-[15px] mt-0.5">
+            {data.student.name}
+          </dd>
         </div>
-        <div>
-          <p className="text-text-muted text-[12px]">Type</p>
-          <p className="text-white">{data.student.type}</p>
+        <div className="px-4 py-3">
+          <dt className="text-text-muted text-[12px]">Track</dt>
+          <dd className="text-text-primary text-[14px] mt-0.5">{data.student.type}</dd>
         </div>
-        <div>
-          <p className="text-text-muted text-[12px]">Status</p>
-          <p className="text-white capitalize">{data.student.status}</p>
+        <div className="px-4 py-3">
+          <dt className="text-text-muted text-[12px]">Status</dt>
+          <dd className="text-text-primary text-[14px] capitalize mt-0.5">
+            {data.student.status}
+          </dd>
         </div>
-        <div>
-          <p className="text-text-muted text-[12px]">Group</p>
-          <p className="text-white">{data.student.group_name}</p>
+        <div className="px-4 py-3">
+          <dt className="text-text-muted text-[12px]">Group</dt>
+          <dd className="text-text-primary text-[14px] mt-0.5">
+            {data.student.group_name}
+          </dd>
         </div>
-        <div>
-          <p className="text-text-muted text-[12px]">Started</p>
-          <p className="text-white">{formatDate(data.student.started)}</p>
+        <div className="px-4 py-3">
+          <dt className="text-text-muted text-[12px]">Started</dt>
+          <dd className="font-mono-tabular text-text-primary text-[14px] mt-0.5">
+            {formatDate(data.student.started)}
+          </dd>
         </div>
-      </div>
+      </dl>
     );
   } else if (type === "report") {
-    title = "Learning Report";
+    title = "Learning report";
 
     const failedRecords = data.studentHomeworkRecords.filter(
       (r) => !r.completed,
@@ -475,49 +493,49 @@ export default function StudentDataPopup({
 
     content = (
       <div className="space-y-5">
-        <div className="grid grid-cols-3 gap-3">
-          <div className="bg-white/5 rounded-xl p-3 text-center">
-            <p className="text-[24px] font-bold text-success">
+        <div className="grid grid-cols-3 border border-border-light rounded-xl bg-white dark:bg-surface-gray-dark divide-x divide-border-light overflow-hidden">
+          <div className="p-3.5 text-center">
+            <p className="font-mono-tabular text-[24px] font-semibold text-success">
               {completedRecords.length}
             </p>
-            <p className="text-text-muted text-[11px] mt-0.5">Done</p>
+            <p className="text-text-muted text-[12px] mt-0.5">Done</p>
           </div>
-          <div className="bg-white/5 rounded-xl p-3 text-center">
-            <p className="text-[24px] font-bold text-error">
+          <div className="p-3.5 text-center">
+            <p className="font-mono-tabular text-[24px] font-semibold text-error">
               {failedRecords.length}
             </p>
-            <p className="text-text-muted text-[11px] mt-0.5">Failed</p>
+            <p className="text-text-muted text-[12px] mt-0.5">Missing</p>
           </div>
-          <div className="bg-white/5 rounded-xl p-3 text-center">
-            <p className="text-[24px] font-bold text-white">
+          <div className="p-3.5 text-center">
+            <p className="font-mono-tabular text-[24px] font-semibold text-text-primary">
               {data.lessons.length}
             </p>
-            <p className="text-text-muted text-[11px] mt-0.5">Lessons</p>
+            <p className="text-text-muted text-[12px] mt-0.5">Lessons</p>
           </div>
         </div>
 
         {failedHomework.length > 0 ? (
           <>
             <div>
-              <p className="text-text-muted text-[11px] font-semibold uppercase tracking-widest mb-2">
+              <p className="text-text-muted text-[13px] font-medium mb-2">
                 Homework to complete
               </p>
-              <div className="space-y-2">
+              <div className="divide-y divide-border-light border border-border-light rounded-xl bg-white dark:bg-surface-gray-dark overflow-hidden">
                 {failedHomework.map((hw) => (
                   <button
                     key={hw.id}
                     onClick={() => setSelectedHomework(hw)}
-                    className="w-full text-left bg-white/5 rounded-lg p-3 hover:bg-white/10 transition-colors group"
+                    className="w-full text-left p-3.5 hover:bg-surface-container-low transition-colors group cursor-pointer"
                   >
-                    <div className="flex items-center justify-between">
-                      <p className="text-white text-[13px] font-semibold">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-text-primary text-[14px] font-medium">
                         {hw.title}
                       </p>
-                      <span className="text-primary text-[12px] opacity-0 group-hover:opacity-100 transition-opacity shrink-0 ml-2">
+                      <span className="text-primary text-[12px] font-medium opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
                         View →
                       </span>
                     </div>
-                    <p className="text-text-muted text-[12px] mt-0.5">
+                    <p className="font-mono-tabular text-text-muted text-[12px] mt-0.5">
                       {new Date(hw.date).toLocaleDateString()} · {hw.type}
                     </p>
                   </button>
@@ -527,14 +545,14 @@ export default function StudentDataPopup({
 
             {topics.length > 0 && (
               <div>
-                <p className="text-text-muted text-[11px] font-semibold uppercase tracking-widest mb-2">
-                  Pay more attention to
+                <p className="text-text-muted text-[13px] font-medium mb-2">
+                  Focus topics
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {topics.map((topic) => (
                     <span
                       key={topic}
-                      className="px-3 py-1.5 bg-primary/20 text-primary rounded-full text-[12px] font-medium border border-primary/30"
+                      className="px-3 py-1 bg-primary-container text-primary rounded-full text-[12px] font-medium border border-primary/20"
                     >
                       {topic}
                     </span>
@@ -544,11 +562,13 @@ export default function StudentDataPopup({
             )}
           </>
         ) : (
-          <div className="text-center py-8">
-            <p className="text-[40px] mb-3">🎉</p>
-            <p className="text-white text-[18px] font-bold">All caught up!</p>
+          <div className="text-center py-8 flex flex-col items-center">
+            <CheckCircle2 size={32} className="text-success mb-2.5" />
+            <p className="text-text-primary text-[17px] font-semibold">
+              All caught up
+            </p>
             <p className="text-text-muted text-[14px] mt-1">
-              All homework is completed.
+              All assigned homework is completed.
             </p>
           </div>
         )}
@@ -558,11 +578,11 @@ export default function StudentDataPopup({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center modal-overlay"
+      className="fixed inset-0 z-50 flex items-center justify-center modal-overlay p-4"
       onClick={onClose}
     >
       <div
-        className={`modal-panel bg-bg-dark rounded-2xl shadow-2xl w-full ${maxW} mx-4 flex flex-col max-h-[80vh] overflow-hidden`}
+        className={`modal-panel rounded-2xl w-full ${maxW} flex flex-col max-h-[82vh] overflow-hidden`}
         onClick={(e) => e.stopPropagation()}
       >
         {isDrillDown ? (
@@ -572,25 +592,28 @@ export default function StudentDataPopup({
           />
         ) : (
           <>
-            <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-white/10 shrink-0">
-              <h3 className="text-white text-[18px] font-bold">{title}</h3>
+            <div className="flex items-center justify-between px-6 py-4 border-b border-border-light shrink-0">
+              <h3 className="text-text-primary text-[17px] font-semibold">
+                {title}
+              </h3>
               <button
                 onClick={onClose}
-                className="text-text-muted hover:text-white transition-colors"
+                aria-label="Close modal"
+                className="p-1.5 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-container transition-colors cursor-pointer"
               >
-                <X size={20} />
+                <X size={18} />
               </button>
             </div>
-        <div className="flex-1 overflow-y-auto min-h-0 px-4 sm:px-6 py-4">
+            <div className="flex-1 overflow-y-auto min-h-0 px-6 py-4">
               {content}
             </div>
           </>
         )}
 
-        <div className="flex gap-3 px-6 py-4 shrink-0 border-t border-white/10">
+        <div className="flex gap-3 px-6 py-4 shrink-0 border-t border-border-light">
           <button
             onClick={isDrillDown ? () => setSelectedHomework(null) : onClose}
-            className="flex-1 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-container transition-colors text-[14px] font-semibold"
+            className="flex-1 h-10 px-4 bg-primary text-white rounded-lg hover:bg-primary-hover transition-colors text-[14px] font-medium cursor-pointer"
           >
             {isDrillDown ? "← Back" : "Close"}
           </button>

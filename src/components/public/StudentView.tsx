@@ -29,7 +29,7 @@ export default function StudentView(data: StudentBundle) {
           onClick={() => setPopupType("report")}
           className="relative z-20 flex flex-col items-center justify-center cursor-pointer group hover:scale-110 transition-transform"
         >
-          <div className="w-32 h-32 rounded-full bg-linear-to-tr from-primary to-primary-container shadow-[0_0_40px_rgba(99,14,212,0.6)] flex items-center justify-center border-4 border-white/20 group-hover:shadow-[0_0_60px_rgba(99,14,212,0.8)] transition-all">
+          <div className="w-28 h-28 rounded-full bg-primary flex items-center justify-center border border-white/20 shadow-lg transition-all">
             <span className="text-4xl">🎯</span>
           </div>
           <div className="mt-3 text-center">

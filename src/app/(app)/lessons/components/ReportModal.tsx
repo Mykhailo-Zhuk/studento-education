@@ -48,54 +48,59 @@ export default function ReportModal({ lessons, onClose }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center modal-overlay"
+      className="fixed inset-0 z-50 flex items-center justify-center modal-overlay p-4"
       onClick={onClose}
     >
       <div
-        className="modal-panel bg-bg-dark rounded-2xl shadow-2xl w-full max-w-sm mx-4 p-6"
+        className="modal-panel rounded-2xl w-full max-w-sm overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between modal-header px-6 py-4  sticky top-0 bg-bg-dark z-10 rounded-t-2xl">
-          <h3 className="text-[16px] font-bold text-white">Generate Report</h3>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-border-light">
+          <h3 className="text-[16px] font-semibold text-text-primary">
+            Payment report
+          </h3>
           <button
             onClick={onClose}
-            className="p-1 text-text-muted hover:text-white transition-colors"
+            aria-label="Close report modal"
+            className="p-1.5 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-container transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>
         </div>
 
-        <div className="flex gap-2 my-5">
-          {(["first-half", "full-month"] as const).map((p) => (
-            <button
-              key={p}
-              onClick={() => setPeriod(p)}
-              className={`flex-1 py-2 rounded-lg border text-[13px] font-semibold transition-colors ${
-                period === p
-                  ? "border-primary bg-primary/10 text-primary"
-                  : "border-white/10 text-text-muted hover:bg-white/10 hover:text-white"
-              }`}
-            >
-              {p === "first-half" ? `1 – 15` : `1 – ${lastDay}`}
-            </button>
-          ))}
-        </div>
+        <div className="p-6">
+          <div className="flex gap-2 mb-5">
+            {(["first-half", "full-month"] as const).map((p) => (
+              <button
+                key={p}
+                onClick={() => setPeriod(p)}
+                className={`flex-1 h-10 rounded-lg border text-[13px] font-medium font-mono-tabular transition-colors cursor-pointer ${
+                  period === p
+                    ? "border-primary bg-primary-container text-primary"
+                    : "border-border-light bg-white dark:bg-surface-gray-dark text-text-secondary hover:bg-surface-container"
+                }`}
+              >
+                {p === "first-half" ? "1 – 15" : `1 – ${lastDay}`}
+              </button>
+            ))}
+          </div>
 
-        <div className="bg-white/5 rounded-xl px-4 py-3 mb-4 text-[14px] text-white font-mono whitespace-pre-wrap border border-white/10">
-          {reportText}
-        </div>
+          <div className="bg-surface-container-low rounded-xl px-4 py-3 mb-5 text-[14px] text-text-primary font-mono-tabular whitespace-pre-wrap border border-border-light">
+            {reportText}
+          </div>
 
-        <button
-          onClick={handleCopy}
-          className={`w-full py-2.5 rounded-xl text-[14px] font-semibold flex items-center justify-center gap-2 transition-colors ${
-            copied
-              ? "bg-success text-white"
-              : "bg-primary text-white hover:bg-primary-container"
-          }`}
-        >
-          {copied ? <Check size={16} /> : <Copy size={16} />}
-          {copied ? "Copied!" : "Copy"}
-        </button>
+          <button
+            onClick={handleCopy}
+            className={`w-full h-10 rounded-lg text-[14px] font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+              copied
+                ? "bg-success text-white"
+                : "bg-primary text-white hover:bg-primary-hover"
+            }`}
+          >
+            {copied ? <Check size={16} /> : <Copy size={16} />}
+            {copied ? "Copied!" : "Copy report"}
+          </button>
+        </div>
       </div>
     </div>
   );

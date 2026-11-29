@@ -5,19 +5,19 @@
 /*
  * design-taste-frontend system
  * Kind: software (saas)
- * Deal: palette card-pastels (#f7f7f5 / #ebebe8 / #141413 / #d0106f) + hanken (Hanken Grotesk + DM Mono) + radius soft
+ * Deal: palette mint-emerald (#f7f7f5 / #ebebe8 / #141413 / #1f6b3a) + hanken (Hanken Grotesk + DM Mono) + radius soft
  */
 @theme {
-  /* Brand / primary — card-pastels rose accent (zero violet/lavender) */
-  --color-primary: #d0106f;
-  --color-primary-container: #fce7f0;
-  --color-primary-hover: #b00d5e;
+  /* Brand / primary — deep forest emerald accent (zero pink, zero violet) */
+  --color-primary: #1f6b3a;
+  --color-primary-container: #e6f4ea;
+  --color-primary-hover: #17522c;
   --color-primary-fixed: #f7f7f5;
   --color-primary-fixed-dim: #ebebe8;
   --color-on-primary: #ffffff;
-  --color-on-primary-container: #8f0a4c;
+  --color-on-primary-container: #134725;
   --color-on-primary-fixed: #141413;
-  --color-on-primary-fixed-variant: #d0106f;
+  --color-on-primary-fixed-variant: #1f6b3a;
 
   /* Backgrounds & warm neutral grounds */
   --color-bg-dark: #141413;
@@ -46,8 +46,8 @@
   --color-warning: #b45309;
   --color-warning-light: #fef3c7;
   --color-info: #1d4ed8;
-  --color-design-accent: #d0106f;
-  --color-design-accent-light: #fce7f0;
+  --color-design-accent: #1f6b3a;
+  --color-design-accent-light: #e6f4ea;
   --color-secondary: #0f766e;
   --color-on-secondary: #ffffff;
   --color-on-secondary-fixed-variant: #115e59;
@@ -70,7 +70,7 @@
   --p-surface: #ebebe8;
   --p-ink: #141413;
   --p-muted: #666662;
-  --p-accent: #d0106f;
+  --p-accent: #1f6b3a;
   --p-accent-ink: #ffffff;
   --r-sm: 8px;
   --r-md: 12px;
@@ -92,9 +92,9 @@ html.dark {
   --color-text-muted: #93938c;
   --color-border-light: rgba(247, 247, 245, 0.12);
   --color-border-dark: rgba(247, 247, 245, 0.16);
-  --color-primary: #e62884;
-  --color-primary-hover: #f04396;
-  --color-primary-container: rgba(230, 40, 132, 0.16);
+  --color-primary: #2fa35b;
+  --color-primary-hover: #3bb86a;
+  --color-primary-container: rgba(47, 163, 91, 0.16);
   --color-primary-fixed: #f7f7f5;
   --color-primary-fixed-dim: #2b2b28;
   --color-success: #4ade80;
@@ -104,7 +104,7 @@ html.dark {
   --color-warning: #fbbf24;
   --color-warning-light: rgba(251, 191, 36, 0.14);
   --color-info: #60a5fa;
-  --color-design-accent-light: rgba(230, 40, 132, 0.16);
+  --color-design-accent-light: rgba(47, 163, 91, 0.16);
 }
 
 * {
@@ -282,8 +282,8 @@ html.dark .border-green-200 {
   transform-origin: left center;
   background: repeating-linear-gradient(
     90deg,
-    rgba(208, 16, 111, 0.35) 0px,
-    rgba(208, 16, 111, 0.35) 4px,
+    rgba(31, 107, 58, 0.35) 0px,
+    rgba(31, 107, 58, 0.35) 4px,
     transparent 4px,
     transparent 8px
   );

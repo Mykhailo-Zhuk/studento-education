@@ -39,7 +39,7 @@ export default function LessonsInsights({
                   className="w-full rounded-t-sm relative"
                   style={{
                     height: `${Math.max(heightPct, 4)}%`,
-                    backgroundColor: isBest ? "var(--color-primary)" : "rgba(208,16,111,0.22)",
+                    backgroundColor: isBest ? "var(--color-primary)" : "rgba(31,107,58,0.22)",
                   }}
                 >
                   {isBest && (

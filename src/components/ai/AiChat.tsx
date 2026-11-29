@@ -456,7 +456,7 @@ export default function AiChat() {
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label="AI Асистент"
-        className={`fixed bottom-6 right-6 z-65 flex h-14 w-14 items-center justify-center rounded-full bg-linear-to-br from-primary via-primary to-secondary text-white shadow-[0_18px_60px_rgba(99,14,212,0.45)] ring-1 ring-white/10 transition-all hover:scale-105 hover:shadow-[0_22px_70px_rgba(99,14,212,0.58)] cursor-pointer ${open ? "hidden sm:flex" : ""}`}
+        className={`fixed bottom-6 right-6 z-65 flex h-13 w-13 items-center justify-center rounded-full bg-primary text-white shadow-lg ring-1 ring-black/10 transition-all hover:bg-primary-hover active:scale-95 cursor-pointer ${open ? "hidden sm:flex" : ""}`}
       >
         {open ? (
           <svg

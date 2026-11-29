@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { X, Copy, Check } from "lucide-react";
+import { X, Copy, Check, Clock } from "lucide-react";
 import type { Student } from "@/lib/types";
 import { useNotifications } from "@/contexts/notifications";
 import CountdownTimer from "@/components/public/CountdownTimer";
@@ -78,40 +78,44 @@ export default function GenerateLinkModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center modal-overlay"
+      className="fixed inset-0 z-50 flex items-center justify-center modal-overlay p-4"
       onClick={onClose}
     >
       <div
-        className="modal-panel bg-bg-dark rounded-2xl shadow-2xl w-full max-w-md mx-4 flex flex-col"
+        className="modal-panel rounded-2xl w-full max-w-md flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-8 pt-8 pb-4 border-b border-white/10 dark:bg-[#94a3b838] overflow-hidden">
-          <h3 className="text-white text-[20px] font-bold">
-            Generate Share Link
+        <div className="flex items-center justify-between px-6 py-4 border-b border-border-light shrink-0">
+          <h3 className="text-text-primary text-[17px] font-semibold">
+            Generate share link
           </h3>
           <button
             onClick={onClose}
-            className="text-text-muted hover:text-white transition-colors"
+            aria-label="Close modal"
+            className="p-1.5 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-container transition-colors cursor-pointer"
           >
-            <X size={20} />
+            <X size={18} />
           </button>
         </div>
 
         {/* Content */}
-        <div className="px-8 py-6 flex-1 overflow-y-auto">
+        <div className="px-6 py-5 flex-1 overflow-y-auto">
           {!generatedLink ? (
             <>
-              <p className="text-text-muted text-[14px] mb-6">
-                Generate a temporary link for{" "}
-                <span className="text-white font-semibold">{student.name}</span>
+              <p className="text-text-secondary text-[14px] mb-5">
+                Create a temporary progress portal link for{" "}
+                <span className="text-text-primary font-semibold">
+                  {student.name}
+                </span>
+                .
               </p>
 
-              <div className="mb-6">
-                <p className="text-white text-[14px] font-semibold mb-3">
-                  Link Duration
+              <div className="mb-5">
+                <p className="text-text-secondary text-[13px] font-medium mb-2.5">
+                  Link duration
                 </p>
-                <div className="space-y-2">
+                <div className="grid grid-cols-3 gap-2">
                   {DURATION_PRESETS.map((preset) => (
                     <button
                       key={preset.hours}
@@ -119,10 +123,10 @@ export default function GenerateLinkModal({
                         setSelectedDuration(preset.hours);
                         setCustomHours("");
                       }}
-                      className={`w-full px-4 py-3 rounded-lg transition-colors text-left text-[14px] font-semibold ${
+                      className={`h-10 px-3 rounded-lg border transition-colors text-[13px] font-medium cursor-pointer ${
                         selectedDuration === preset.hours
-                          ? "bg-primary text-white"
-                          : "bg-white/5 text-white hover:bg-white/10"
+                          ? "bg-primary text-white border-primary"
+                          : "bg-white dark:bg-surface-gray-dark text-text-primary border-border-light hover:bg-surface-container"
                       }`}
                     >
                       {preset.label}
@@ -131,11 +135,15 @@ export default function GenerateLinkModal({
                 </div>
               </div>
 
-              <div className="mb-6">
-                <p className="text-white text-[12px] font-semibold mb-2">
-                  Custom Duration (hours)
-                </p>
+              <div className="mb-5">
+                <label
+                  htmlFor="custom-link-hours"
+                  className="block text-text-secondary text-[13px] font-medium mb-1.5"
+                >
+                  Custom duration (hours)
+                </label>
                 <input
+                  id="custom-link-hours"
                   type="number"
                   min="1"
                   max="8760"
@@ -145,44 +153,46 @@ export default function GenerateLinkModal({
                     setSelectedDuration(null);
                   }}
                   placeholder="e.g., 48"
-                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white text-[14px] focus:ring-2 focus:ring-primary/20 outline-none placeholder:text-text-muted"
+                  className="w-full h-10 bg-white dark:bg-surface-gray-dark border border-border-light rounded-lg px-3.5 text-text-primary text-[14px] font-mono-tabular outline-none placeholder:text-text-muted"
                 />
               </div>
 
               {error && (
-                <div className="mb-6 px-4 py-3 bg-error/20 text-error text-[12px] rounded-lg">
+                <div className="mb-4 px-3.5 py-2.5 bg-error-light border border-error/25 text-error text-[13px] rounded-lg">
                   {error}
                 </div>
               )}
             </>
           ) : (
             <>
-              <div className="mb-6">
-                <p className="text-text-muted text-[12px] mb-2">
+              <div className="mb-5">
+                <p className="text-text-muted text-[13px] mb-2">
                   Share this link with {student.name}:
                 </p>
-                <div className="bg-white/5 dark:bg-gray-800 border border-white/10 rounded-lg p-3 break-all">
-                  <p className="text-white text-[12px]">{generatedLink}</p>
+                <div className="bg-surface-container-low border border-border-light rounded-lg p-3 break-all">
+                  <p className="font-mono-tabular text-text-primary text-[12px]">
+                    {generatedLink}
+                  </p>
                 </div>
               </div>
               {expiresAt && (
-                <div className="mb-4 flex items-center gap-2 px-3 py-2 bg-white/5 rounded-lg">
-                  <span className="text-text-muted text-[12px]">⏳</span>
+                <div className="mb-4 flex items-center gap-2 px-3 py-2 bg-surface-container-low border border-border-light rounded-lg text-text-secondary">
+                  <Clock size={14} className="text-text-muted shrink-0" />
                   <CountdownTimer expiresAt={expiresAt} />
                 </div>
               )}
               <p className="text-text-muted text-[12px]">
-                The link will be valid until the expiration time.
+                The link remains active until the expiration time above.
               </p>
             </>
           )}
         </div>
 
         {/* Footer */}
-        <div className="flex gap-3 px-8 py-6 shrink-0 border-t border-white/10">
+        <div className="flex gap-3 px-6 py-4 shrink-0 border-t border-border-light">
           <button
             onClick={onClose}
-            className="flex-1 px-4 py-2 bg-white/10 text-white rounded-lg hover:bg-white/20 transition-colors text-[14px] font-semibold"
+            className="flex-1 h-10 px-4 border border-border-light bg-white dark:bg-surface-gray-dark text-text-primary rounded-lg hover:bg-surface-container transition-colors text-[14px] font-medium cursor-pointer"
           >
             {generatedLink ? "Done" : "Cancel"}
           </button>
@@ -190,15 +200,15 @@ export default function GenerateLinkModal({
             <button
               onClick={handleGenerateLink}
               disabled={loading || (selectedDuration === null && !customHours)}
-              className="flex-1 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-container disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-[14px] font-semibold"
+              className="flex-1 h-10 px-4 bg-primary text-white rounded-lg hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-[14px] font-medium cursor-pointer"
             >
-              {loading ? "Generating..." : "Generate"}
+              {loading ? "Generating…" : "Generate"}
             </button>
           )}
           {generatedLink && (
             <button
               onClick={copyToClipboard}
-              className="flex-1 px-4 py-2 bg-success text-white rounded-lg hover:bg-success/80 transition-colors text-[14px] font-semibold flex items-center justify-center gap-2"
+              className="flex-1 h-10 px-4 bg-primary text-white rounded-lg hover:bg-primary-hover transition-colors text-[14px] font-medium flex items-center justify-center gap-2 cursor-pointer"
             >
               {copied ? (
                 <>
@@ -206,7 +216,7 @@ export default function GenerateLinkModal({
                 </>
               ) : (
                 <>
-                  <Copy size={16} /> Copy
+                  <Copy size={16} /> Copy link
                 </>
               )}
             </button>
