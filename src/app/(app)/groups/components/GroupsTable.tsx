@@ -1,6 +1,6 @@
 "use client";
 
-import { MoreVertical } from "lucide-react";
+import { ExternalLink, FileSpreadsheet, MoreVertical, Send } from "lucide-react";
 import type { GroupRow } from "../types";
 
 interface Props {
@@ -27,40 +27,43 @@ export default function GroupsTable({
 }: Props) {
   return (
     <>
+      {/* Mobile flat editorial cards */}
       <div className="md:hidden space-y-3">
         {loading && (
-          <p className="text-center text-[14px] text-text-muted py-8">
+          <p className="text-center text-[14px] text-text-muted py-10">
             Loading…
           </p>
         )}
         {!loading && rows.length === 0 && (
-          <p className="text-center text-[14px] text-text-muted py-8">
+          <p className="text-center text-[14px] text-text-muted py-10">
             No groups found.
           </p>
         )}
         {rows.map((g) => (
           <article
             key={g.id}
-            className="bg-white border border-border-light rounded-xl shadow-sm overflow-hidden"
+            className="bg-white dark:bg-surface-gray-dark border border-border-light rounded-xl overflow-hidden"
           >
-            <div className="flex items-center gap-3 px-4 py-3 border-b border-border-light">
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-border-light">
               <div
                 className={`w-9 h-9 rounded-lg ${g.iconBg} flex items-center justify-center ${g.iconColor} shrink-0`}
               >
-                <g.icon size={18} />
+                <g.icon size={17} />
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="text-[15px] font-bold text-text-primary truncate">
+                <h3 className="text-[15px] font-semibold text-text-primary truncate">
                   {g.name}
                 </h3>
                 <div className="flex items-center gap-2 mt-0.5">
-                  <span
-                    className={`text-[11px] px-2 py-0.5 rounded-full font-semibold ${g.typeClasses}`}
-                  >
+                  <span className={`text-[12px] px-2 py-0.5 rounded-md font-medium ${g.typeClasses}`}>
                     {g.type}
                   </span>
                   <span
-                    className={`text-[11px] px-2 py-0.5 rounded-full font-semibold ${g.isActive ? "bg-success-light text-success" : "bg-surface-gray-light text-text-muted"}`}
+                    className={`text-[12px] px-2 py-0.5 rounded-md font-medium ${
+                      g.isActive
+                        ? "bg-success-light text-success"
+                        : "bg-surface-container text-text-muted"
+                    }`}
                   >
                     {g.status}
                   </span>
@@ -68,41 +71,40 @@ export default function GroupsTable({
               </div>
               <button
                 onClick={(e) => onOpenMenu(e, g.group)}
-                className="p-2 rounded-lg text-text-muted hover:text-primary hover:bg-surface-gray-light transition-colors shrink-0"
+                aria-label={`Actions for ${g.name}`}
+                className="p-2 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-container transition-colors shrink-0 cursor-pointer"
               >
                 <MoreVertical size={16} />
               </button>
             </div>
-            <div className="px-4 py-3 grid grid-cols-2 gap-x-4 gap-y-2 text-[13px]">
+            <div className="px-4 py-3 grid grid-cols-2 gap-x-4 gap-y-2.5 text-[13px]">
               <div>
-                <span className="text-text-muted text-[11px]">Members</span>
+                <span className="text-text-muted text-[12px]">Members</span>
                 <p className="text-text-primary truncate">{g.members}</p>
               </div>
               <div>
-                <span className="text-text-muted text-[11px]">Schedule</span>
+                <span className="text-text-muted text-[12px]">Schedule</span>
                 <p className="text-text-primary truncate">{g.schedule}</p>
               </div>
               <div>
-                <span className="text-text-muted text-[11px]">Started</span>
-                <p className="text-text-primary">{g.started}</p>
+                <span className="text-text-muted text-[12px]">Started</span>
+                <p className="font-mono-tabular text-text-primary">{g.started}</p>
               </div>
               <div>
-                <span className="text-text-muted text-[11px]">Finished</span>
-                <p className="text-text-primary">{g.finished}</p>
+                <span className="text-text-muted text-[12px]">Finished</span>
+                <p className="font-mono-tabular text-text-primary">{g.finished}</p>
               </div>
             </div>
-            {(g.journalUrl ||
-              g.telegramUrl ||
-              (g.notes && g.notes !== "—")) && (
-              <div className="px-4 py-2 border-t border-border-light flex flex-wrap gap-3 text-[12px]">
+            {(g.journalUrl || g.telegramUrl || (g.notes && g.notes !== "—")) && (
+              <div className="px-4 py-2.5 border-t border-border-light flex flex-wrap gap-4 text-[13px]">
                 {g.journalUrl && (
                   <a
                     href={g.journalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-primary hover:underline flex items-center gap-1"
+                    className="text-primary hover:underline inline-flex items-center gap-1.5 font-medium"
                   >
-                    📓 Journal
+                    <FileSpreadsheet size={14} /> Journal
                   </a>
                 )}
                 {g.telegramUrl && (
@@ -110,15 +112,13 @@ export default function GroupsTable({
                     href={g.telegramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-primary hover:underline flex items-center gap-1"
+                    className="text-primary hover:underline inline-flex items-center gap-1.5 font-medium"
                   >
-                    ✈️ Telegram
+                    <Send size={14} /> Telegram
                   </a>
                 )}
                 {g.notes && g.notes !== "—" && (
-                  <span className="text-text-secondary truncate">
-                    {g.notes}
-                  </span>
+                  <span className="text-text-secondary truncate">{g.notes}</span>
                 )}
               </div>
             )}
@@ -126,41 +126,28 @@ export default function GroupsTable({
         ))}
       </div>
 
-      <div className="hidden md:block bg-white border border-border-light rounded-xl shadow-sm overflow-hidden">
+      {/* Desktop 1px-ruled editorial table */}
+      <div className="hidden md:block bg-white dark:bg-surface-gray-dark border border-border-light rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="min-w-[1660px] w-full table-fixed text-left border-collapse">
-            <colgroup>
-              <col className="w-[150px]" />
-              <col className="w-[130px]" />
-              <col className="w-[120px]" />
-              <col className="w-[140px]" />
-              <col className="w-[150px]" />
-              <col className="w-[150px]" />
-              <col className="w-[150px]" />
-              <col className="w-[230px]" />
-              <col className="w-[230px]" />
-              <col className="w-[320px]" />
-              <col className="w-[72px]" />
-            </colgroup>
+          <table className="min-w-[1160px] w-full text-left border-collapse">
             <thead>
-              <tr className="bg-surface-gray-light border-b border-border-light h-12">
+              <tr className="bg-surface-container-low border-b border-border-light h-11">
                 {[
-                  "Group Name",
-                  "Type",
+                  "Group",
+                  "Track",
                   "Status",
                   "Members",
                   "Started",
                   "Finished",
                   "Schedule",
-                  "Journal URL",
-                  "Telegram URL",
+                  "Links",
                   "Notes",
                   "",
                 ].map((h) => (
                   <th
                     key={h}
-                    className={`px-4 text-[12px] font-semibold text-text-secondary uppercase tracking-widest whitespace-nowrap ${
-                      h === "" ? "text-right" : ""
+                    className={`px-4 text-[13px] font-medium text-text-muted whitespace-nowrap ${
+                      h === "" ? "text-right w-14" : ""
                     }`}
                   >
                     {h}
@@ -171,20 +158,14 @@ export default function GroupsTable({
             <tbody className="divide-y divide-border-light">
               {loading && (
                 <tr>
-                  <td
-                    colSpan={11}
-                    className="px-4 py-8 text-center text-[14px] text-text-muted whitespace-nowrap"
-                  >
+                  <td colSpan={10} className="px-4 py-10 text-center text-[14px] text-text-muted">
                     Loading…
                   </td>
                 </tr>
               )}
               {!loading && rows.length === 0 && (
                 <tr>
-                  <td
-                    colSpan={11}
-                    className="px-4 py-8 text-center text-[14px] text-text-muted whitespace-nowrap"
-                  >
+                  <td colSpan={10} className="px-4 py-10 text-center text-[14px] text-text-muted">
                     No groups found.
                   </td>
                 </tr>
@@ -192,103 +173,93 @@ export default function GroupsTable({
               {rows.map((g) => (
                 <tr
                   key={g.id}
-                  className="hover:bg-surface-gray-light transition-colors h-14"
+                  className="hover:bg-surface-container-low transition-colors h-14"
                 >
-                  <td className="px-4">
-                    <div className="flex items-center gap-3 min-w-0">
+                  <td className="px-4 whitespace-nowrap">
+                    <div className="flex items-center gap-3">
                       <div
-                        className={`w-10 h-10 rounded-lg ${g.iconBg} flex items-center justify-center ${g.iconColor}`}
+                        className={`w-8 h-8 rounded-lg ${g.iconBg} flex items-center justify-center ${g.iconColor} shrink-0`}
                       >
-                        <g.icon size={20} />
+                        <g.icon size={16} />
                       </div>
-                      <span className="text-[15px] font-bold text-text-primary whitespace-nowrap truncate">
+                      <span className="text-[14px] font-semibold text-text-primary">
                         {g.name}
                       </span>
                     </div>
                   </td>
                   <td className="px-4 whitespace-nowrap">
-                    <span
-                      className={`text-[13px] px-3 py-1 rounded-full font-semibold ${g.typeClasses}`}
-                    >
+                    <span className={`text-[12px] px-2.5 py-1 rounded-md font-medium ${g.typeClasses}`}>
                       {g.type}
                     </span>
                   </td>
                   <td className="px-4 whitespace-nowrap">
                     <span
-                      className={`text-[13px] px-2 py-1 rounded-full font-semibold ${
+                      className={`inline-flex items-center gap-1.5 text-[12px] px-2.5 py-1 rounded-md font-medium ${
                         g.isActive
                           ? "bg-success-light text-success"
-                          : "bg-surface-gray-light text-text-muted"
+                          : "bg-surface-container text-text-muted"
                       }`}
                     >
+                      {g.isActive && <span className="w-1.5 h-1.5 rounded-full bg-success" />}
                       {g.status}
                     </span>
                   </td>
-                  <td className="px-4 whitespace-nowrap">
+                  <td className="px-4 max-w-[200px]">
                     <span
                       className="block truncate text-[14px] text-text-secondary"
-                      onMouseEnter={(e) =>
-                        onShowTooltip(e, "Members", g.members)
-                      }
+                      onMouseEnter={(e) => onShowTooltip(e, "Members", g.members)}
                       onMouseLeave={onHideTooltip}
                     >
                       {g.members}
                     </span>
                   </td>
-                  <td className="px-4 whitespace-nowrap">
-                    <span className="block truncate text-[14px] text-text-secondary">
-                      {g.started}
-                    </span>
+                  <td className="px-4 whitespace-nowrap font-mono-tabular text-[13px] text-text-secondary">
+                    {g.started}
+                  </td>
+                  <td className="px-4 whitespace-nowrap font-mono-tabular text-[13px] text-text-secondary">
+                    {g.finished}
+                  </td>
+                  <td className="px-4 whitespace-nowrap text-[13px] text-text-secondary">
+                    {g.schedule}
                   </td>
                   <td className="px-4 whitespace-nowrap">
-                    <span className="block truncate text-[14px] text-text-secondary">
-                      {g.finished}
-                    </span>
+                    <div className="flex items-center gap-3 text-[13px]">
+                      {g.journalUrl ? (
+                        <a
+                          href={g.journalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary hover:underline inline-flex items-center gap-1 font-medium"
+                          onMouseEnter={(e) =>
+                            onShowTooltip(e, "Journal URL", g.journalUrl ?? "")
+                          }
+                          onMouseLeave={onHideTooltip}
+                        >
+                          Journal <ExternalLink size={12} />
+                        </a>
+                      ) : null}
+                      {g.telegramUrl ? (
+                        <a
+                          href={g.telegramUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-text-secondary hover:text-primary inline-flex items-center gap-1 font-medium"
+                          onMouseEnter={(e) =>
+                            onShowTooltip(e, "Telegram URL", g.telegramUrl ?? "")
+                          }
+                          onMouseLeave={onHideTooltip}
+                        >
+                          Telegram <ExternalLink size={12} />
+                        </a>
+                      ) : null}
+                      {!g.journalUrl && !g.telegramUrl && (
+                        <span className="text-text-muted">—</span>
+                      )}
+                    </div>
                   </td>
-                  <td className="px-4 whitespace-nowrap">
-                    <span className="block truncate text-[14px] text-text-secondary">
-                      {g.schedule}
-                    </span>
-                  </td>
-                  <td className="px-4 whitespace-nowrap">
-                    {g.journalUrl ? (
-                      <a
-                        href={g.journalUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block truncate text-[14px] text-primary hover:underline"
-                        onMouseEnter={(e) =>
-                          onShowTooltip(e, "Journal URL", g.journalUrl ?? "")
-                        }
-                        onMouseLeave={onHideTooltip}
-                      >
-                        {g.journalUrl}
-                      </a>
-                    ) : (
-                      <span className="text-[14px] text-text-secondary">—</span>
-                    )}
-                  </td>
-                  <td className="px-4 whitespace-nowrap">
-                    {g.telegramUrl ? (
-                      <a
-                        href={g.telegramUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block truncate text-[14px] text-primary hover:underline"
-                        onMouseEnter={(e) =>
-                          onShowTooltip(e, "Telegram URL", g.telegramUrl ?? "")
-                        }
-                        onMouseLeave={onHideTooltip}
-                      >
-                        {g.telegramUrl}
-                      </a>
-                    ) : (
-                      <span className="text-[14px] text-text-secondary">—</span>
-                    )}
-                  </td>
-                  <td className="px-4 whitespace-nowrap">
+                  <td className="px-4 max-w-[220px]">
                     <span
-                      className="block max-w-[320px] text-[14px] text-text-secondary truncate"
+                      className="block truncate text-[13px] text-text-secondary"
                       onMouseEnter={(e) => onShowTooltip(e, "Notes", g.notes)}
                       onMouseLeave={onHideTooltip}
                     >
@@ -298,7 +269,8 @@ export default function GroupsTable({
                   <td className="px-4 text-right whitespace-nowrap">
                     <button
                       onClick={(e) => onOpenMenu(e, g.group)}
-                      className="p-2 hover:bg-surface-container rounded-lg text-text-muted hover:text-primary transition-colors"
+                      aria-label={`Actions for ${g.name}`}
+                      className="p-2 hover:bg-surface-container rounded-lg text-text-muted hover:text-text-primary transition-colors cursor-pointer"
                     >
                       <MoreVertical size={16} />
                     </button>
@@ -307,18 +279,6 @@ export default function GroupsTable({
               ))}
             </tbody>
           </table>
-        </div>
-
-        <div className="px-4 sm:px-6 py-3 bg-surface-gray-light border-t border-border-light flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
-          <span className="text-[12px] text-text-muted">Page 1 of 1</span>
-          <div className="flex gap-2">
-            <button className="px-3 py-1 border border-border-light rounded-lg text-[12px] font-semibold bg-white hover:bg-surface-container-low transition-colors disabled:opacity-50">
-              Previous
-            </button>
-            <button className="px-3 py-1 border border-border-light rounded-lg text-[12px] font-semibold bg-white hover:bg-surface-container-low transition-colors">
-              Next
-            </button>
-          </div>
         </div>
       </div>
     </>

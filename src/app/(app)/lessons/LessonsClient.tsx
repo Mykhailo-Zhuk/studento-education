@@ -302,45 +302,52 @@ export default function LessonsClient({
         </>
       )}
 
-      <div className="p-4 sm:p-6 lg:p-10 space-y-6 sm:space-y-8">
-        <div className="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-4">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-10 py-8 sm:py-10 space-y-7">
+        <div className="flex flex-col lg:flex-row lg:justify-between lg:items-end pb-7 border-b border-border-light gap-4 taste-enter">
           <div>
-            <h2 className="text-[26px] sm:text-[32px] font-bold text-text-primary tracking-tight">
-              Lessons
-            </h2>
-            <p className="text-[13px] sm:text-[14px] text-text-secondary mt-1 max-w-2xl">
+            <p className="font-mono-tabular text-[13px] text-text-muted mb-1">
               {filteredLessons.length === lessons.length
-                ? `${lessons.length} lessons across all groups.`
-                : `${filteredLessons.length} of ${lessons.length} lessons match the filters.`}
+                ? `${lessons.length} lessons across all cohorts`
+                : `${filteredLessons.length} of ${lessons.length} matching filters`}
             </p>
+            <h1 className="text-[32px] sm:text-[40px] leading-[1.1] font-medium text-text-primary">
+              Lessons
+            </h1>
           </div>
-          <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
+          <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
             <ImportExportButtons
               onExport={handleExport}
               onImport={handleImport}
             />
             <button
               onClick={() => setReportOpen(true)}
-              className="flex items-center gap-2 px-3 py-2 border border-border-light rounded-lg text-[13px] font-semibold text-text-secondary hover:bg-surface-gray-light transition-colors"
+              className="h-10 inline-flex items-center gap-2 px-3.5 border border-border-light bg-white dark:bg-surface-gray-dark rounded-lg text-[13px] font-medium text-text-primary hover:bg-surface-container transition-colors cursor-pointer"
             >
               <FileText size={15} />
               Report
             </button>
-            <div className="flex p-1 bg-surface-container rounded-lg border border-border-light sm:w-auto">
+            <div className="inline-flex p-1 bg-surface-container rounded-lg border border-border-light">
               {(["list", "calendar"] as const).map((v) => (
                 <button
                   key={v}
                   onClick={() => setView(v)}
-                  className={`flex-1 sm:flex-none px-4 py-2 rounded-md whitespace-nowrap text-[13px] font-bold transition-all ${
+                  className={`px-3.5 py-1.5 rounded-md whitespace-nowrap text-[13px] font-medium transition-colors cursor-pointer ${
                     view === v
-                      ? "bg-white shadow-sm text-primary"
+                      ? "bg-white dark:bg-surface-gray-dark text-text-primary"
                       : "text-text-muted hover:text-text-primary"
                   }`}
                 >
-                  {v === "list" ? "List View" : "Calendar"}
+                  {v === "list" ? "List" : "Calendar"}
                 </button>
               ))}
             </div>
+            <button
+              onClick={() => setModalLesson("new")}
+              className="h-10 px-4 bg-primary text-white rounded-lg text-[14px] font-medium hover:bg-primary-hover active:scale-[0.99] transition-all inline-flex items-center gap-2 cursor-pointer"
+            >
+              <Plus size={16} />
+              <span>New lesson</span>
+            </button>
           </div>
         </div>
 
@@ -422,13 +429,6 @@ export default function LessonsClient({
       {reportOpen && (
         <ReportModal lessons={lessons} onClose={() => setReportOpen(false)} />
       )}
-
-      <button
-        onClick={() => setModalLesson("new")}
-        className="fixed bottom-24 right-6 w-14 h-14 bg-secondary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-transform z-50"
-      >
-        <Plus size={24} />
-      </button>
     </>
   );
 }

@@ -165,7 +165,7 @@ export default async function StudentsPage() {
   return (
     <div className="min-h-screen bg-surface">
       <TopBar />
-      <section className="p-3 sm:p-6 lg:p-10">
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-10 py-8 sm:py-10">
         <StudentsClient
           rows={rows}
           uniqueGroups={uniqueGroups}

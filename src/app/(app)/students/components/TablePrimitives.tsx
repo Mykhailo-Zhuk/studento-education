@@ -11,7 +11,7 @@ export function TrendIcon({ trend }: { trend: "up" | "down" | "flat" }) {
 }
 
 export const TH_BASE =
-  "px-6 py-3 text-[12px] font-semibold text-text-secondary uppercase tracking-widest whitespace-nowrap";
+  "px-5 py-3 text-[13px] font-medium text-text-muted whitespace-nowrap";
 
 export function SortTh({
   label,

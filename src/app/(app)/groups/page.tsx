@@ -268,31 +268,28 @@ export default function GroupsPage() {
     <div className="min-h-screen bg-surface">
       <TopBar onSearch={() => {}} />
 
-      <section className="relative p-4 sm:p-6 lg:p-10">
-        <div className="flex flex-col lg:flex-row lg:justify-between lg:items-end mb-6 sm:mb-8 gap-4">
+      <section className="relative max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-10 py-8 sm:py-10">
+        <div className="flex flex-col lg:flex-row lg:justify-between lg:items-end pb-7 mb-7 border-b border-border-light gap-4 taste-enter">
           <div>
-            <h2 className="text-[26px] sm:text-[32px] font-bold text-text-primary tracking-tight">
-              Groups
-            </h2>
-            <p className="text-[13px] sm:text-[14px] text-text-secondary mt-1">
-              <span className="font-semibold text-text-primary">
-                {
-                  groups.filter((g) => g.status.toLowerCase() !== "finished")
-                    .length
-                }
-              </span>{" "}
-              active of{" "}
-              <span className="font-semibold text-text-primary">
-                {groups.length}
-              </span>{" "}
-              total groups
+            <p className="font-mono-tabular text-[13px] text-text-muted mb-1">
+              {groups.filter((g) => g.status.toLowerCase() !== "finished").length} active / {groups.length} total cohorts
             </p>
+            <h1 className="text-[32px] sm:text-[40px] leading-[1.1] font-medium text-text-primary">
+              Groups
+            </h1>
           </div>
           <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
             <ImportExportButtons
               onExport={handleExport}
               onImport={handleImport}
             />
+            <button
+              onClick={openCreate}
+              className="h-10 px-4 bg-primary text-white rounded-lg text-[14px] font-medium hover:bg-primary-hover active:scale-[0.99] transition-all inline-flex items-center gap-2 cursor-pointer"
+            >
+              <Plus size={16} />
+              <span>New group</span>
+            </button>
           </div>
         </div>
 
@@ -322,13 +319,6 @@ export default function GroupsPage() {
           onClose={() => setMenuAnchor(null)}
         />
       </section>
-
-      <button
-        onClick={openCreate}
-        className="fixed bottom-24 right-6 bg-primary text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50"
-      >
-        <Plus size={24} />
-      </button>
 
       <GroupTooltip
         tooltip={cellTooltip}

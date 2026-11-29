@@ -1428,28 +1428,28 @@ export default function HomeworkClient({
   }
 
   return (
-    <div className="min-h-screen md:h-screen flex flex-col bg-surface-gray-light md:overflow-hidden">
+    <div className="min-h-screen md:h-screen flex flex-col bg-surface md:overflow-hidden">
       <TopBar onSearch={() => {}} />
 
       {/* Header + filters */}
-      <div className="px-4 sm:px-6 pt-4 sm:pt-5 shrink-0">
-        <div className="flex flex-wrap items-end justify-between gap-3 mb-3">
+      <div className="max-w-[1360px] w-full mx-auto px-4 sm:px-8 lg:px-10 pt-6 pb-3 shrink-0">
+        <div className="flex flex-wrap items-end justify-between gap-3 pb-4 mb-4 border-b border-border-light">
           <div>
-            <h1 className="text-2xl sm:text-[28px] font-bold text-text-primary tracking-tight">
-              Homework Overview
-            </h1>
-            <p className="text-[13px] text-text-secondary mt-0.5">
-              Manage and track assignments across all learning groups.
+            <p className="font-mono-tabular text-[13px] text-text-muted mb-0.5">
+              {filteredRows.length} of {homework.length} assignments
             </p>
+            <h1 className="text-[28px] sm:text-[34px] leading-[1.1] font-medium text-text-primary">
+              Homework
+            </h1>
           </div>
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
             <button
               onClick={() => {
                 setIsSpinning(true);
                 setTimeout(() => window.location.reload(), 600);
               }}
               type="button"
-              className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-border-light text-[13px] text-text-secondary hover:bg-surface-gray-light transition-colors active:scale-95"
+              className="h-10 inline-flex items-center gap-2 px-3.5 rounded-lg border border-border-light bg-white dark:bg-surface-gray-dark text-[13px] font-medium text-text-primary hover:bg-surface-container transition-colors cursor-pointer"
             >
               <RefreshCcw
                 size={14}
@@ -1461,6 +1461,13 @@ export default function HomeworkClient({
               onExport={handleExport}
               onImport={handleImport}
             />
+            <button
+              onClick={() => setModalHomework({} as Homework)}
+              className="h-10 px-4 bg-primary text-white rounded-lg text-[14px] font-medium hover:bg-primary-hover active:scale-[0.99] transition-all inline-flex items-center gap-2 cursor-pointer"
+            >
+              <Plus size={16} />
+              <span>New homework</span>
+            </button>
           </div>
         </div>
         <HomeworkFilters
@@ -1480,7 +1487,8 @@ export default function HomeworkClient({
       </div>
 
       {/* Two-pane area */}
-      <div className="flex-1 md:overflow-hidden mx-3 sm:mx-6 my-3 sm:my-4 flex flex-col md:flex-row bg-white border border-border-light rounded-xl shadow-sm">
+      <div className="flex-1 md:overflow-hidden max-w-[1360px] w-full mx-auto px-4 sm:px-8 lg:px-10 pb-6 flex flex-col">
+        <div className="flex-1 md:overflow-hidden flex flex-col md:flex-row bg-white dark:bg-surface-gray-dark border border-border-light rounded-xl">
         {/* Left: compact list */}
         <div className="h-64 md:h-auto w-full md:w-[35vw] md:min-w-55 md:max-w-105 border-b border-border-light md:border-b-0 md:border-r overflow-y-auto md:shrink-0 flex flex-col">
           {filteredRows.length === 0 ? (
@@ -1564,15 +1572,8 @@ export default function HomeworkClient({
             </div>
           )}
         </div>
+        </div>
       </div>
-
-      {/* FAB: add homework */}
-      <button
-        onClick={() => setModalHomework({} as Homework)}
-        className="fixed bottom-24 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-transform z-50"
-      >
-        <Plus size={24} />
-      </button>
 
       {modalHomework !== null && (
         <HomeworkModal

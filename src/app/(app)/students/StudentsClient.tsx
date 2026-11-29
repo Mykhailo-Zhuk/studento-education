@@ -270,27 +270,27 @@ export default function StudentsClient({
 
   return (
     <>
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-12 gap-4 sm:gap-6">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between pb-7 mb-7 border-b border-border-light gap-4 taste-enter">
         <div>
-          <h2 className="text-[26px] sm:text-[32px] font-bold text-text-primary tracking-tight">
-            Students Performance
-          </h2>
-          <p className="text-[13px] sm:text-[14px] text-text-secondary mt-2">
-            <span className="font-semibold text-text-primary">
-              {rows.filter((r) => r.statusRaw === "In progress").length}
-            </span>{" "}
-            active of{" "}
-            <span className="font-semibold text-text-primary">
-              {rows.length}
-            </span>{" "}
-            total students
+          <p className="font-mono-tabular text-[13px] text-text-muted mb-1">
+            {rows.filter((r) => r.statusRaw === "In progress").length} active / {rows.length} total students
           </p>
+          <h1 className="text-[32px] sm:text-[40px] leading-[1.1] font-medium text-text-primary">
+            Students
+          </h1>
         </div>
         <div className="flex flex-wrap gap-3 items-center w-full lg:w-auto">
           <ImportExportButtons
             onExport={handleExport}
             onImport={handleImport}
           />
+          <button
+            onClick={() => setShowAddModal(true)}
+            className="h-10 px-4 bg-primary text-white rounded-lg text-[14px] font-medium hover:bg-primary-hover active:scale-[0.99] transition-all inline-flex items-center gap-2 cursor-pointer"
+          >
+            <Plus size={16} />
+            <span>Add student</span>
+          </button>
         </div>
       </div>
 
@@ -341,12 +341,6 @@ export default function StudentsClient({
           onClose={() => setShowAddModal(false)}
         />
       )}
-      <button
-        onClick={() => setShowAddModal(true)}
-        className="fixed bottom-24 right-6 bg-primary text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50"
-      >
-        <Plus size={24} />
-      </button>
       {editingStudent && (
         <EditStudentModal
           student={editingStudent}

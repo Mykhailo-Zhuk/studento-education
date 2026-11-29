@@ -2,15 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { GroupBundle, StudentHomeworkDetail, StudentPrivateProfile } from "@/lib/types";
+import BrandMark from "@/components/ui/BrandMark";
 import StudentAiChat from "./StudentAiChat";
-
-const GROUP_EMOJIS = ["🚀", "⚡", "🌊", "🔥", "🎯", "💎", "🌟", "🦁", "🎪", "🏄"];
-
-function groupEmoji(name: string): string {
-  let h = 0;
-  for (const c of name) h = (h * 31 + c.charCodeAt(0)) & 0xffff;
-  return GROUP_EMOJIS[h % GROUP_EMOJIS.length];
-}
 
 function fmtDate(d: string | null) {
   if (!d) return "—";
@@ -30,7 +23,6 @@ type Phase = "loading" | "pick" | "main";
 
 export default function GroupView({ token, data }: Props) {
   const { group, students, lessons, homework } = data;
-  const emoji = groupEmoji(group.name);
   const storageKey = `studento:identity:${token}`;
   const initialStudentId =
     typeof window === "undefined" ? null : localStorage.getItem(storageKey);
@@ -114,9 +106,9 @@ export default function GroupView({ token, data }: Props) {
   if (phase === "loading") {
     return (
       <div className="flex-1 flex items-center justify-center">
-        <div className="text-center">
-          <div className="text-6xl mb-4 animate-bounce">{emoji}</div>
-          <div className="text-text-muted text-[14px]">Завантажую...</div>
+        <div className="flex flex-col items-center gap-3">
+          <BrandMark size={36} />
+          <div className="font-mono-tabular text-text-muted text-[13px]">Завантажую…</div>
         </div>
       </div>
     );
@@ -125,16 +117,16 @@ export default function GroupView({ token, data }: Props) {
   // ── Identity picker ────────────────────────────────────────────────────────
   if (phase === "pick") {
     return (
-      <div className="flex-1 flex flex-col items-center py-10 px-4 overflow-y-auto">
+      <div className="flex-1 flex flex-col items-center py-12 px-4 overflow-y-auto taste-enter">
         <div className="w-full max-w-lg">
-          <div className="text-center mb-8">
-            <div className="text-7xl mb-3">{emoji}</div>
-            <h1 className="text-white text-[28px] font-bold">{group.name}</h1>
-            <p className="text-text-muted text-[14px] mt-1">{group.type} course</p>
+          <div className="text-center mb-8 flex flex-col items-center">
+            <BrandMark size={40} />
+            <h1 className="text-white text-[32px] font-medium mt-4 leading-tight">{group.name}</h1>
+            <p className="font-mono-tabular text-text-muted text-[13px] mt-1">{group.type} course</p>
           </div>
 
-          <h2 className="text-text-primary text-[18px] font-semibold mb-4 text-center">
-            Хто ти? 👋
+          <h2 className="text-[#f7f7f5] text-[17px] font-medium mb-4 text-center">
+            Обери своє імʼя зі списку
           </h2>
 
           <input
@@ -142,35 +134,35 @@ export default function GroupView({ token, data }: Props) {
             placeholder="Пошук по імені..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-surface-gray-dark border border-border-dark rounded-xl px-4 py-3 text-[14px] text-text-primary placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary/40 mb-3"
+            className="w-full h-11 bg-surface-gray-dark border border-border-dark rounded-lg px-4 text-[14px] text-[#f7f7f5] placeholder-text-muted focus:outline-none mb-3"
           />
 
-          <div className="space-y-2 max-h-[420px] overflow-y-auto pr-1">
+          <div className="border border-border-dark rounded-xl divide-y divide-border-dark bg-surface-gray-dark/70 max-h-[420px] overflow-y-auto">
             {filteredStudents.map((s) => (
               <button
                 key={s.id}
                 onClick={() => selectStudent(s.id)}
-                className="w-full flex items-center gap-4 bg-surface-gray-dark/60 hover:bg-surface-gray-dark border border-border-dark hover:border-primary/40 rounded-xl px-4 py-3 transition-all text-left group"
+                className="w-full flex items-center gap-4 hover:bg-white/5 px-4 py-3.5 transition-colors text-left group cursor-pointer"
               >
-                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary-fixed-dim text-[16px] font-bold shrink-0">
+                <div className="w-9 h-9 rounded-full bg-primary/20 text-primary flex items-center justify-center text-[14px] font-mono-tabular font-medium shrink-0">
                   {s.name.charAt(0).toUpperCase()}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-[14px] font-semibold text-text-primary group-hover:text-white transition-colors truncate">
+                  <div className="text-[14px] font-medium text-[#f7f7f5] group-hover:text-white transition-colors truncate">
                     {s.name}
                   </div>
-                  <div className="text-[12px] text-text-muted">{s.status}</div>
+                  <div className="text-[12px] text-[#8f8f89]">{s.status}</div>
                 </div>
                 <div className="text-right shrink-0">
-                  <div className="text-[13px] font-bold text-primary-fixed-dim">{s.completionPct}%</div>
-                  <div className="text-[11px] text-text-muted">
+                  <div className="font-mono-tabular text-[13px] font-medium text-[#f7f7f5]">{s.completionPct}%</div>
+                  <div className="font-mono-tabular text-[11px] text-[#8f8f89]">
                     {s.completedCount}/{s.totalCount} ДЗ
                   </div>
                 </div>
               </button>
             ))}
             {filteredStudents.length === 0 && (
-              <div className="text-center py-10 text-text-muted text-[14px]">
+              <div className="text-center py-10 text-[#8f8f89] text-[14px]">
                 Нікого не знайдено
               </div>
             )}
@@ -184,13 +176,13 @@ export default function GroupView({ token, data }: Props) {
   return (
     <div className="flex-1 flex flex-col">
       {/* Sticky header */}
-      <div className="sticky top-16 z-30 bg-bg-dark/95 backdrop-blur border-b border-border-dark px-4 sm:px-6 py-3 flex items-center gap-3">
-        <div className="text-3xl">{emoji}</div>
+      <div className="sticky top-16 z-30 bg-bg-dark border-b border-border-dark px-4 sm:px-8 py-3 flex items-center gap-3">
+        <BrandMark size={28} />
         <div className="flex-1 min-w-0">
-          <div className="text-[16px] font-bold text-white truncate">{group.name}</div>
+          <div className="text-[16px] font-semibold text-[#f7f7f5] truncate">{group.name}</div>
           {privateStudent && (
-            <div className="text-[12px] text-teal-400 truncate">
-              Привіт, {privateStudent.name}! 👋
+            <div className="text-[12px] text-[#b8b8b2] truncate">
+              {privateStudent.name}
             </div>
           )}
         </div>
