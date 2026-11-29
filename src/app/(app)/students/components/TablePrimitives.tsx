@@ -66,15 +66,15 @@ export function HomeworkDots({
   if (records.length === 0)
     return <span className="text-[14px] text-text-muted">—</span>;
   return (
-    <div className="flex items-center">
-      {records.map((r, i) => {
+    <div className="flex items-center gap-1 flex-wrap max-w-44">
+      {records.map((r) => {
         const hw = r.homework_id ? homeworkMap[r.homework_id] : null;
         const label = hw ? `${hw.title} (${r.date})` : r.date;
         return (
           <div
             key={r.id}
             title={`${label}: ${r.completed ? "Done" : "Not done"}`}
-            className={`w-5 h-5 rounded-full border-2 border-white dark:border-surface-gray-light shrink-0 ${i > 0 ? "-ml-2" : ""} ${r.completed ? "bg-success dark:bg-[#237a46]" : "bg-border-light dark:bg-surface-container-high"}`}
+            className={`w-3.5 h-3.5 rounded-full shrink-0 ${r.completed ? "bg-success dark:bg-[#237a46]" : "bg-border-light dark:bg-surface-container-high"}`}
           />
         );
       })}
