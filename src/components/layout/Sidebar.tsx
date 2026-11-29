@@ -13,8 +13,11 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
 } from "lucide-react";
+import BrandMark from "@/components/ui/BrandMark";
 
-const navItems = [
+type NavIcon = ComponentType<{ size?: number; strokeWidth?: number }>;
+
+const navItems: { href: string; label: string; icon: NavIcon }[] = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/lessons", label: "Lessons", icon: Calendar },
   { href: "/homework", label: "Homework", icon: ClipboardList },
@@ -32,7 +35,7 @@ function NavLink({
 }: {
   href: string;
   label: string;
-  Icon: ComponentType<any>;
+  Icon: NavIcon;
   active: boolean;
   showLabels: boolean;
   onClick: () => void;
@@ -41,15 +44,16 @@ function NavLink({
     <Link
       href={href}
       onClick={onClick}
+      aria-current={active ? "page" : undefined}
       className={[
-        "flex items-center rounded-lg text-[14px] transition-all duration-200 active:scale-95",
-        showLabels ? "gap-3 px-4 py-3" : "justify-center px-2 py-3",
+        "flex items-center rounded-lg text-[14px] font-medium transition-colors duration-150",
+        showLabels ? "gap-3 px-3.5 py-2.5" : "justify-center px-2 py-2.5",
         active
-          ? "text-white dark:text-white bg-primary/10 border-l-4 border-primary"
-          : "text-text-muted hover:text-on-primary-fixed-variant hover:bg-surface-gray-dark/50",
+          ? "bg-primary text-white"
+          : "text-[#b8b8b2] hover:text-[#f7f7f5] hover:bg-white/6",
       ].join(" ")}
     >
-      <Icon size={20} strokeWidth={1.5} />
+      <Icon size={18} strokeWidth={1.75} />
       <span className={showLabels ? "" : "hidden"}>{label}</span>
     </Link>
   );
@@ -72,7 +76,7 @@ export default function Sidebar({
   return (
     <aside
       className={[
-        "app-sidebar fixed left-0 top-0 dvh-screen bg-bg-dark border-r border-border-dark flex flex-col py-5 sm:py-6 z-50 shadow-xl transition-all duration-300",
+        "app-sidebar fixed left-0 top-0 dvh-screen bg-bg-dark border-r border-border-dark flex flex-col py-5 z-50 transition-all duration-200",
         mobileOpen
           ? "translate-x-0 md:translate-x-0"
           : "-translate-x-full md:translate-x-0",
@@ -83,32 +87,31 @@ export default function Sidebar({
       {/* Header */}
       <div
         className={[
-          "flex items-start gap-3 px-4 mb-6 transition-all",
+          "flex items-center gap-2.5 px-4 mb-6",
           showLabels ? "justify-between" : "justify-center",
         ].join(" ")}
       >
-        <div className={showLabels ? "" : "md:hidden"}>
-          <h1 className="text-[22px] sm:text-[24px] font-bold leading-[1.3] text-primary-fixed">
-            Studento Education
-          </h1>
-          <p className="text-[12px] text-text-muted mt-0.5">
-            AI-Driven Learning
-          </p>
+        <div className={showLabels ? "flex items-center gap-2.5 min-w-0" : "md:hidden flex items-center gap-2.5 min-w-0"}>
+          <BrandMark size={28} />
+          <div className="min-w-0">
+            <h1 className="text-[16px] font-semibold leading-tight text-[#f7f7f5] truncate">
+              Studento
+            </h1>
+            <p className="text-[12px] text-[#8f8f89] truncate">
+              Course workspace
+            </p>
+          </div>
         </div>
         <button
           onClick={onToggleCollapsed}
-          className="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-lg bg-surface-gray-dark/80 text-text-muted hover:text-white hover:bg-surface-gray-dark transition-colors shrink-0"
+          className="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-lg text-[#8f8f89] hover:text-[#f7f7f5] hover:bg-white/8 transition-colors shrink-0 cursor-pointer"
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
-          {collapsed ? (
-            <PanelLeftOpen size={18} />
-          ) : (
-            <PanelLeftClose size={18} />
-          )}
+          {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
         </button>
         <button
           onClick={onCloseMobile}
-          className="inline-flex md:hidden items-center justify-center w-9 h-9 rounded-lg bg-surface-gray-dark/80 text-text-muted hover:text-white hover:bg-surface-gray-dark transition-colors shrink-0"
+          className="inline-flex md:hidden items-center justify-center w-9 h-9 rounded-lg text-[#8f8f89] hover:text-[#f7f7f5] hover:bg-white/8 transition-colors shrink-0 cursor-pointer"
           aria-label="Close sidebar"
         >
           <ChevronLeft size={18} />
@@ -116,10 +119,10 @@ export default function Sidebar({
       </div>
 
       {/* Main nav */}
-      <nav className="flex-1 space-y-1 px-2 overflow-y-auto">
+      <nav aria-label="Primary navigation" className="flex-1 space-y-1 px-3 overflow-y-auto">
         {showLabels && (
-          <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-widest text-text-muted">
-            Navigation
+          <p className="px-3 pb-1.5 text-[12px] font-medium text-[#8f8f89]">
+            Workspace
           </p>
         )}
         {navItems.map(({ href, label, icon: Icon }) => (

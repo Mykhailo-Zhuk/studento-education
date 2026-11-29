@@ -264,7 +264,7 @@ export default function TopBar({
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full h-16 bg-surface/80 backdrop-blur-md border-b border-border-light shadow-sm flex items-center justify-between px-4 sm:px-10">
+      <header className="sticky top-0 z-40 w-full h-16 bg-surface border-b border-border-light flex items-center justify-between px-4 sm:px-8">
         {/* Left */}
         <div className="flex items-center gap-6">
           {tabs && (
@@ -308,20 +308,21 @@ export default function TopBar({
 
           {/* Bell */}
           <div className="relative" ref={notifsRef}>
-            <button
-              onClick={() => {
-                setShowNotifs((v) => !v);
-                setShowAvatar(false);
-              }}
-              className="relative p-2 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-colors"
-            >
-              <Bell size={20} />
-              {unread > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-error text-white text-[9px] font-bold rounded-full flex items-center justify-center leading-none">
-                  {unread > 9 ? "9+" : unread}
-                </span>
-              )}
-            </button>
+              <button
+                onClick={() => {
+                  setShowNotifs((v) => !v);
+                  setShowAvatar(false);
+                }}
+                aria-label="Notifications"
+                className="relative p-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-container transition-colors cursor-pointer"
+              >
+                <Bell size={19} />
+                {unread > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-primary text-white text-[10px] font-mono-tabular font-medium rounded-full flex items-center justify-center leading-none">
+                    {unread > 9 ? "9+" : unread}
+                  </span>
+                )}
+              </button>
 
             {showNotifs && (
               <div className="max-sm:fixed max-sm:right-4 max-sm:top-18 sm:absolute sm:right-0 sm:top-full sm:mt-2 w-80 max-w-[calc(100vw-2rem)] modal-panel border border-border-light rounded-2xl shadow-xl overflow-hidden z-91">
@@ -364,9 +365,10 @@ export default function TopBar({
               setShowNotifs(false);
               setShowAvatar(false);
             }}
-            className="p-2 rounded-lg text-text-secondary hover:text-primary hover:bg-surface-container transition-colors"
+            aria-label="Settings"
+            className="p-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-container transition-colors cursor-pointer"
           >
-            <Settings size={20} />
+            <Settings size={19} />
           </button>
 
           {/* Avatar */}
@@ -376,7 +378,8 @@ export default function TopBar({
                 setShowAvatar((v) => !v);
                 setShowNotifs(false);
               }}
-              className="w-8 h-8 rounded-full bg-linear-to-br from-primary to-secondary flex items-center justify-center text-white text-[12px] font-bold hover:ring-2 hover:ring-primary/40 transition-all"
+              aria-label="Account menu"
+              className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-[12px] font-semibold hover:bg-primary-hover transition-colors cursor-pointer"
             >
               {initials}
             </button>

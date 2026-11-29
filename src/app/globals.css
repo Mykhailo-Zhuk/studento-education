@@ -1,84 +1,107 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
+/*
+ * design-taste-frontend system
+ * Kind: software (saas)
+ * Deal: palette card-pastels (#f7f7f5 / #ebebe8 / #141413 / #d0106f) + hanken (Hanken Grotesk + DM Mono) + radius soft
+ */
 @theme {
-  /* Brand / primary */
-  --color-primary: #630ed4;
-  --color-primary-container: #7c3aed;
-  --color-primary-hover: #6d28d9;
-  --color-primary-fixed: #eaddff;
-  --color-primary-fixed-dim: #d2bbff;
+  /* Brand / primary — card-pastels rose accent (zero violet/lavender) */
+  --color-primary: #d0106f;
+  --color-primary-container: #fce7f0;
+  --color-primary-hover: #b00d5e;
+  --color-primary-fixed: #f7f7f5;
+  --color-primary-fixed-dim: #ebebe8;
   --color-on-primary: #ffffff;
-  --color-on-primary-container: #ede0ff;
-  --color-on-primary-fixed: #25005a;
-  --color-on-primary-fixed-variant: #5a00c6;
+  --color-on-primary-container: #8f0a4c;
+  --color-on-primary-fixed: #141413;
+  --color-on-primary-fixed-variant: #d0106f;
 
-  /* Backgrounds */
-  --color-bg-dark: #0f172a;
-  --color-bg-light: #ffffff;
-  --color-surface: #ffffff;
-  --color-surface-gray-light: #f8fafc;
-  --color-surface-gray-dark: #1e293b;
-  --color-surface-container: #f3ebfa;
-  --color-surface-container-low: #f9f1ff;
-  --color-surface-container-high: #ede5f4;
+  /* Backgrounds & warm neutral grounds */
+  --color-bg-dark: #141413;
+  --color-bg-light: #f7f7f5;
+  --color-surface: #f7f7f5;
+  --color-surface-gray-light: #ebebe8;
+  --color-surface-gray-dark: #1f1f1d;
+  --color-surface-container: #ebebe8;
+  --color-surface-container-low: #f2f2ef;
+  --color-surface-container-high: #e2e2de;
 
-  /* Text */
-  --color-text-primary: #1e293b;
-  --color-text-secondary: #64748b;
-  --color-text-muted: #94a3b8;
+  /* Text — warm near-black ink with >= 5:1 muted contrast */
+  --color-text-primary: #141413;
+  --color-text-secondary: #4a4a46;
+  --color-text-muted: #666662;
 
-  /* Borders */
-  --color-border-light: #e2e8f0;
-  --color-border-dark: #334155;
+  /* Borders — crisp 1px hairlines (12-15% ink) */
+  --color-border-light: rgba(20, 20, 19, 0.12);
+  --color-border-dark: rgba(247, 247, 245, 0.14);
 
   /* Semantic */
-  --color-success: #10b981;
-  --color-success-light: #d1fae5;
+  --color-success: #15803d;
+  --color-success-light: #dcfce7;
   --color-error: #dc2626;
   --color-error-light: #fee2e2;
-  --color-warning: #f59e0b;
+  --color-warning: #b45309;
   --color-warning-light: #fef3c7;
-  --color-info: #3b82f6;
-  --color-design-accent: #be185d;
-  --color-design-accent-light: #fce7f3;
-  --color-secondary: #006b5f;
+  --color-info: #1d4ed8;
+  --color-design-accent: #d0106f;
+  --color-design-accent-light: #fce7f0;
+  --color-secondary: #0f766e;
   --color-on-secondary: #ffffff;
-  --color-on-secondary-fixed-variant: #005048;
-  --color-outline: #7b7487;
+  --color-on-secondary-fixed-variant: #115e59;
+  --color-outline: #666662;
 
-  /* Custom spacing tokens */
-  --spacing-sidebar: 260px;
+  /* Spacing tokens */
+  --spacing-sidebar: 256px;
   --spacing-topbar: 64px;
 
-  /* Font family */
+  /* Typography — Hanken Grotesk + DM Mono */
   --font-family-sans:
-    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-family-mono: "SF Mono", Monaco, "Cascadia Mono", monospace;
+    "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-mono:
+    "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+:root {
+  --p-bg: #f7f7f5;
+  --p-surface: #ebebe8;
+  --p-ink: #141413;
+  --p-muted: #666662;
+  --p-accent: #d0106f;
+  --p-accent-ink: #ffffff;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
 }
 
 html.dark {
-  --color-surface: #000000;
-  --color-surface-gray-light: #080b14;
-  --color-surface-container: rgba(0, 0, 0, 0.65);
-  --color-surface-container-low: rgba(0, 0, 0, 0.42);
-  --color-surface-container-high: rgba(0, 0, 0, 0.75);
-  --color-text-primary: #cbd5e1;
-  --color-text-secondary: #94a3b8;
-  --color-text-muted: rgba(148, 163, 184, 0.82);
-  --color-border-light: rgba(148, 163, 184, 0.16);
-  --color-border-dark: rgba(148, 163, 184, 0.3);
-  --color-bg-light: #000000;
-  --color-error-light: rgba(220, 38, 54, 0.12);
-  --color-success-light: rgba(16, 185, 129, 0.12);
-  --color-warning-light: rgba(245, 158, 11, 0.12);
-  --color-design-accent-light: rgba(190, 24, 93, 0.14);
-  --color-surface-gray-dark: #05070f;
-  --color-primary: rgba(124, 58, 237, 0.88);
-  --color-primary-container: rgba(124, 58, 237, 0.18);
-  --color-primary-hover: rgba(124, 58, 237, 0.4);
-  --color-primary-fixed: rgba(234, 221, 255, 0.08);
-  --color-primary-fixed-dim: rgba(210, 187, 255, 0.06);
+  --color-surface: #141413;
+  --color-bg-light: #141413;
+  --color-surface-gray-light: #1c1c1a;
+  --color-surface-container: #222220;
+  --color-surface-container-low: #1a1a18;
+  --color-surface-container-high: #2b2b28;
+  --color-bg-dark: #0e0e0d;
+  --color-surface-gray-dark: #1d1d1b;
+  --color-text-primary: #f7f7f5;
+  --color-text-secondary: #c4c4be;
+  --color-text-muted: #93938c;
+  --color-border-light: rgba(247, 247, 245, 0.12);
+  --color-border-dark: rgba(247, 247, 245, 0.16);
+  --color-primary: #e62884;
+  --color-primary-hover: #f04396;
+  --color-primary-container: rgba(230, 40, 132, 0.16);
+  --color-primary-fixed: #f7f7f5;
+  --color-primary-fixed-dim: #2b2b28;
+  --color-success: #4ade80;
+  --color-success-light: rgba(34, 197, 94, 0.14);
+  --color-error: #f87171;
+  --color-error-light: rgba(248, 113, 113, 0.14);
+  --color-warning: #fbbf24;
+  --color-warning-light: rgba(251, 191, 36, 0.14);
+  --color-info: #60a5fa;
+  --color-design-accent-light: rgba(230, 40, 132, 0.16);
 }
 
 * {
@@ -88,11 +111,9 @@ html.dark {
 html,
 body {
   height: 100%;
+  margin: 0;
 }
 
-/* Dynamic viewport height helper for mobile browsers.
-   Sets an element to the real viewport height using the --vh variable
-   which is updated via JS to account for the mobile browser chrome. */
 .dvh-screen {
   height: calc(var(--vh, 1vh) * 100);
 }
@@ -105,6 +126,75 @@ body {
   background-color: var(--color-surface);
   color: var(--color-text-primary);
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.025em;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus visibility — crisp ring matching primary accent */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Subtle quiet lift on interactive cards */
+.taste-card {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+.taste-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Hero / page entrance — plays once on mount, respects reduced motion */
+@keyframes taste-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.taste-enter {
+  animation: taste-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .taste-enter,
+  .animate-pulse-dot {
+    animation: none !important;
+  }
+  .taste-card:hover {
+    transform: none;
+  }
+}
+
+/* Architectural hairline grid surface for studio workspace */
+.taste-grid-surface {
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+html.dark .taste-grid-surface {
+  background-image:
+    linear-gradient(to right, rgba(247, 247, 245, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(247, 247, 245, 0.045) 1px, transparent 1px);
 }
 
 /* Scrollbar */
@@ -116,11 +206,14 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #e2e8f0;
-  border-radius: 10px;
+  background: rgba(20, 20, 19, 0.18);
+  border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #cbd5e1;
+  background: rgba(20, 20, 19, 0.32);
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(247, 247, 245, 0.18);
 }
 
 /* Prose override for homework */
@@ -131,126 +224,37 @@ body {
   margin-bottom: 1rem;
 }
 
-/* Orbit pulse animation */
-
-/* -------------------------------------------------
-   Dark‑mode overrides – deep blacks, subtle gray & purple
-   ------------------------------------------------- */
-
-/* Backgrounds – replace light tints with black/gray/purple opacity */
-.dark .bg-white\/5 {
-  background-color: rgba(0, 0, 0, 0.6) !important;
-}
-.dark .bg-white\/10 {
-  background-color: rgba(0, 0, 0, 0.5) !important;
-}
-.dark .bg-white\/20 {
-  background-color: rgba(0, 0, 0, 0.4) !important;
-}
-.dark .bg-primary {
-  background-color: rgba(124, 58, 237, 0.45) !important;
-} /* purple with opacity */
-.dark .bg-primary-container {
-  background-color: rgba(124, 58, 237, 0.16) !important;
-}
-.dark .bg-success {
-  background-color: rgba(0, 128, 0, 0.5) !important;
-} /* green‑800 */
-.dark .bg-error {
-  background-color: rgba(220, 20, 60, 0.5) !important;
-} /* crimson */
-
-/* Borders */
-.dark .border-white\/10 {
-  border-color: rgba(148, 163, 184, 0.15) !important;
-}
-.dark .border-white\/20 {
-  border-color: rgba(148, 163, 184, 0.28) !important;
-}
-.dark [class*="border-white"] {
-  border-color: rgba(148, 163, 184, 0.22) !important;
-}
-
-/* Backgrounds for white/surface-based classes */
-.dark [class*="bg-white"] {
-  background-color: rgba(0, 0, 0, 0.55) !important;
-}
-.dark [class*="bg-surface"] {
-  background-color: rgba(0, 0, 0, 0.55) !important;
-}
-
-/* Dark badge surfaces */
-.dark .bg-blue-50 {
-  background-color: rgba(124, 58, 237, 0.16) !important;
-}
-.dark .bg-amber-50 {
-  background-color: rgba(15, 23, 42, 0.32) !important;
-}
-.dark .bg-success-light {
-  background-color: rgba(124, 58, 237, 0.14) !important;
-}
-.dark .bg-success-light:hover {
-  background-color: rgba(124, 58, 237, 0.513) !important;
-}
-.dark .border-blue-100,
-.dark .border-amber-100,
-.dark .border-green-200 {
-  border-color: rgba(148, 163, 184, 0.24) !important;
-}
-.dark .text-info,
-.dark .text-warning,
-.dark .text-success {
-  color: rgba(196, 181, 253, 0.92) !important;
-}
-
-.dark .cross-hover:hover {
-  background-color: rgba(255, 255, 255, 0.269) !important;
-  color: rgba(255, 255, 255, 0.95) !important;
-}
-
-/* Text */
-.dark .text-text-muted {
-  color: rgba(148, 163, 184, 0.82) !important;
-}
-.dark pre,
-.dark code {
-  color: var(--color-primary) !important;
-  background-color: #040404 !important;
-}
-
-/* Light mode code blocks */
+/* Code blocks — DM Mono on crisp neutral surface */
 pre,
 code {
+  font-family: var(--font-family-mono);
   color: var(--color-primary);
-  background-color: #f1f5f9;
-}
-.dark .bg-slate-100,
-.dark .bg-white\/5,
-.dark .bg-white\/10,
-.dark .bg-white\/20 {
-  background-color: rgba(0, 0, 0, 0.55) !important;
-}
-.dark [class*="text-white"] {
-  color: rgba(203, 213, 225, 0.94) !important;
-}
-.dark .text-error {
-  color: rgba(255, 99, 71, 0.9) !important;
+  background-color: var(--color-surface-container);
 }
 
-/* Card shadows */
-.dark .rounded-2xl,
-.dark .rounded-lg,
-.dark .rounded-xl {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+html.dark pre,
+html.dark code {
+  color: var(--color-primary);
+  background-color: #1c1c1a;
 }
 
-/* Scrollbars – subtle dark */
-.dark ::-webkit-scrollbar {
-  width: 8px;
+/* Dark mode surface harmonization for existing utility-styled tables/cards */
+html.dark .bg-white {
+  background-color: #1c1c1a;
 }
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.18);
-  border-radius: 4px;
+html.dark .bg-slate-100 {
+  background-color: #222220;
+}
+html.dark .bg-blue-50 {
+  background-color: rgba(96, 165, 250, 0.14);
+}
+html.dark .bg-amber-50 {
+  background-color: rgba(251, 191, 36, 0.14);
+}
+html.dark .border-blue-100,
+html.dark .border-amber-100,
+html.dark .border-green-200 {
+  border-color: rgba(247, 247, 245, 0.16);
 }
 
 @keyframes pulse-dot {
@@ -266,65 +270,54 @@ code {
   animation: pulse-dot 1.5s ease-in-out infinite;
 }
 
-/* Dashed orbit connector */
+/* Dashed orbit connector — neutral hairline with subtle accent */
 .orbit-connector {
   position: absolute;
   top: 50%;
   left: 50%;
-  height: 2px;
+  height: 1px;
   transform-origin: left center;
   background: repeating-linear-gradient(
     90deg,
-    rgba(99, 14, 212, 0.35) 0px,
-    rgba(99, 14, 212, 0.35) 4px,
+    rgba(208, 16, 111, 0.35) 0px,
+    rgba(208, 16, 111, 0.35) 4px,
     transparent 4px,
     transparent 8px
   );
 }
 
-/* Sidebar and Logo Dark Mode Overrides */
-.dark .app-sidebar {
-  background-color: #000000 !important;
+/* Sidebar */
+.app-sidebar {
+  background-color: var(--color-bg-dark);
 }
 
-.dark .app-sidebar h1 {
-  color: #ffffff !important;
-}
-
-/* Standard modal overlay and panel styles */
+/* Modal overlay and panel */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.6);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background-color: rgba(20, 20, 19, 0.52);
+  backdrop-filter: blur(4px);
   z-index: 90;
 }
 
 .modal-panel {
-  background-color: var(--color-surface) !important;
-  color: var(--color-text-primary) !important;
-  border: 1px solid var(--color-border-light) !important;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-light);
 }
 
-.dark .modal-panel {
-  background-color: var(--color-surface) !important;
-  border-color: var(--color-border-dark) !important;
-  color: var(--color-text-primary) !important;
-}
-
-/* Ensure modal panels have elevated shadow and overflow handling */
 .modal-panel.rounded-2xl {
-  box-shadow: 0 18px 60px rgba(2, 6, 23, 0.6) !important;
+  box-shadow: 0 18px 48px rgba(20, 20, 19, 0.18);
 }
 
-/* Modal header: sticky translucent top background for form modals */
+html.dark .modal-panel.rounded-2xl {
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+}
+
 .modal-panel .modal-header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: #94a3b838 !important; /* semi-transparent gray */
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+  background-color: var(--color-surface-container-low);
   border-bottom: 1px solid var(--color-border-light);
 }

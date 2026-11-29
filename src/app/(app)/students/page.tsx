@@ -6,12 +6,12 @@ import StudentsClient, { type StudentRow } from "./StudentsClient";
 export const dynamic = "force-dynamic";
 
 const GRADIENTS = [
-  { from: "#630ed4", to: "#7c3aed" },
-  { from: "#006b5f", to: "#4fdbc8" },
-  { from: "#3b82f6", to: "#60a5fa" },
-  { from: "#be185d", to: "#ec4899" },
-  { from: "#f59e0b", to: "#fbbf24" },
-  { from: "#10b981", to: "#34d399" },
+  { from: "#d0106f", to: "#9d174d" },
+  { from: "#0f766e", to: "#14b8a6" },
+  { from: "#1d4ed8", to: "#3b82f6" },
+  { from: "#c2410c", to: "#ea580c" },
+  { from: "#15803d", to: "#22c55e" },
+  { from: "#334155", to: "#64748b" },
 ];
 
 const TYPE_COLOR: Record<string, string> = {

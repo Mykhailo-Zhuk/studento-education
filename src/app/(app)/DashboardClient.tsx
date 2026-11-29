@@ -1,7 +1,17 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import {
+  ClipboardList,
+  Users,
+  Calendar,
+  GraduationCap,
+  Link2,
+  UserSearch,
+  X,
+} from "lucide-react";
 import TopBar from "@/components/layout/TopBar";
+import BrandMark from "@/components/ui/BrandMark";
 import StudentSelectorModal from "@/components/dashboard/StudentSelectorModal";
 import GenerateLinkModal from "@/components/dashboard/GenerateLinkModal";
 import StudentDataPopup from "@/components/dashboard/StudentDataPopup";
@@ -25,8 +35,6 @@ export default function DashboardClient({ students }: DashboardClientProps) {
   const [dataPopupType, setDataPopupType] = useState<
     "homework" | "lessons" | "group" | "students" | "report"
   >("homework");
-  // New state to toggle between preview (data view) and list of students view
-  const [showStudentList, setShowStudentList] = useState<boolean>(false);
 
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
   const [selectedStudentData, setSelectedStudentData] =
@@ -81,8 +89,6 @@ export default function DashboardClient({ students }: DashboardClientProps) {
   const handleSelectStudent = (student: Student) => {
     setSelectedStudent(student);
     setShowSelectorModal(false);
-    // When a student is selected, ensure we are in preview mode
-    setShowStudentList(false);
   };
 
   const handleChangeStudent = () => {
@@ -99,9 +105,9 @@ export default function DashboardClient({ students }: DashboardClientProps) {
   const orbitNodes = [
     {
       label: "Homework",
-      icon: "📋",
+      Icon: ClipboardList,
       count: selectedStudentData?.homework.length ?? 0,
-      color: "#be185d",
+      accent: "var(--color-primary)",
       pos: "top-0 left-1/2 -translate-x-1/2 -translate-y-12",
       rotate: "-90deg",
       badgeLeft: false,
@@ -109,9 +115,9 @@ export default function DashboardClient({ students }: DashboardClientProps) {
     },
     {
       label: "Group",
-      icon: "👥",
+      Icon: Users,
       count: selectedStudentData?.group ? 1 : 0,
-      color: "#3b82f6",
+      accent: "var(--color-info)",
       pos: "right-[8px] top-[44%] md:right-0 md:top-1/2 -translate-y-1/2 translate-x-16 md:translate-x-12",
       rotate: "0deg",
       badgeLeft: true,
@@ -119,9 +125,9 @@ export default function DashboardClient({ students }: DashboardClientProps) {
     },
     {
       label: "Lessons",
-      icon: "📅",
+      Icon: Calendar,
       count: selectedStudentData?.lessons.length ?? 0,
-      color: "#f59e0b",
+      accent: "var(--color-warning)",
       pos: "bottom-0 left-1/2 -translate-x-1/2 translate-y-12",
       rotate: "90deg",
       badgeLeft: false,
@@ -129,9 +135,9 @@ export default function DashboardClient({ students }: DashboardClientProps) {
     },
     {
       label: "Student",
-      icon: "🎓",
+      Icon: GraduationCap,
       count: 1,
-      color: "#10b981",
+      accent: "var(--color-secondary)",
       pos: "left-[8px] top-[44%] md:left-0 md:top-1/2 -translate-y-1/2 -translate-x-16 md:-translate-x-12",
       rotate: "180deg",
       badgeLeft: false,
@@ -139,131 +145,130 @@ export default function DashboardClient({ students }: DashboardClientProps) {
     },
   ];
 
+  const activeCount = students.filter(
+    (s) => s.status.toLowerCase() === "in progress",
+  ).length;
+
   return (
-    <div className="min-h-screen bg-bg-dark flex flex-col">
+    <div className="min-h-screen bg-surface flex flex-col">
       <TopBar />
 
-      {/* Canvas */}
-      <div className="flex-1 p-10 flex items-center justify-center relative overflow-hidden">
-        <>
-          {/* Ambient glows */}
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] pointer-events-none" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] pointer-events-none" />
+      {/* Studio Canvas */}
+      <div className="flex-1 p-6 sm:p-10 flex items-center justify-center relative overflow-hidden taste-grid-surface">
+        {selectedStudent ? (
+          <>
+            {/* Radial Diagram */}
+            <div className="relative w-130 h-130 flex items-center justify-center taste-enter">
+              <div className="absolute w-120 h-120 rounded-full border border-dashed border-border-light" />
 
-          {selectedStudent ? (
-            <>
-              {/* Radial Diagram with selected student data */}
-              <div className="relative w-130 h-130 flex items-center justify-center">
-                {/* Orbit ring */}
-                <div className="absolute w-120 h-120 rounded-full border-2 border-dashed border-primary/20" />
-
-                {/* Center node */}
+              {/* Center node */}
+              <div className="relative z-20 flex flex-col items-center justify-center">
                 <button
-                  onClick={() => selectedStudentData && handleShowDataPopup("report")}
-                  className="relative z-20 flex flex-col items-center justify-center cursor-pointer group hover:scale-110 transition-transform"
+                  onClick={() =>
+                    selectedStudentData && handleShowDataPopup("report")
+                  }
+                  className="w-28 h-28 rounded-full bg-white dark:bg-surface-gray-dark border border-border-light shadow-sm flex items-center justify-center taste-card cursor-pointer"
+                  aria-label={`Open progress report for ${selectedStudent.name}`}
                 >
-                  <div className="w-32 h-32 rounded-full bg-linear-to-tr from-primary to-primary-container shadow-[0_0_40px_rgba(99,14,212,0.6)] flex items-center justify-center border-4 border-white/20 group-hover:shadow-[0_0_60px_rgba(99,14,212,0.8)] transition-all">
-                    <span className="text-4xl">🎯</span>
-                  </div>
-                  <div className="mt-3 text-center">
-                    <h2 className="text-white text-[24px] font-bold tracking-tight">
-                      {selectedStudent.name}
-                    </h2>
-                    <div className="flex items-center justify-center gap-2 mt-1">
-                      {loadingData ? (
-                        <span className="inline-flex items-center gap-1.5 bg-primary/20 text-primary text-[12px] px-3 py-0.5 rounded-full border border-primary/30">
-                          <svg className="animate-spin w-3 h-3" viewBox="0 0 24 24" fill="none">
-                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                          </svg>
-                          Loading
-                        </span>
-                      ) : (
-                        <>
-                          <span
-                            className={`inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border text-[12px] ${
-                              selectedStudent.status === "active"
-                                ? "bg-success/20 text-success border-success/30"
-                                : "bg-white/10 text-text-muted border-white/20"
-                            }`}
-                          >
-                            {selectedStudent.status === "active" && (
-                              <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
-                            )}
-                            {selectedStudent.status.charAt(0).toUpperCase() + selectedStudent.status.slice(1)}
-                          </span>
-                          <button
-                            onClick={(e) => { e.stopPropagation(); handleChangeStudent(); }}
-                            className="text-[12px] text-text-muted hover:text-white px-2 py-0.5 rounded-md hover:bg-white/10 transition-colors"
-                            title="Change student"
-                          >
-                            ✕
-                          </button>
-                        </>
-                      )}
-                    </div>
-                  </div>
+                  <BrandMark size={44} />
                 </button>
-
-                {/* Orbit nodes */}
-                {orbitNodes.map((node) => (
-                  <div key={node.label} className={`absolute ${node.pos}`}>
-                    <div
-                      className="orbit-connector w-45"
-                      style={{ transform: `rotate(${node.rotate})` }}
-                    />
-                    <button
-                      onClick={node.onClick}
-                      className="relative z-10 w-24 h-24 bg-surface-gray-dark border border-white/10 rounded-2xl flex flex-col items-center justify-center shadow-2xl hover:scale-105 transition-transform cursor-pointer"
-                    >
-                      <div
-                        className={`absolute -top-2 ${node.badgeLeft ? "-left-2" : "-right-2"} w-6 h-6 rounded-full flex items-center justify-center text-white text-[11px] font-bold shadow-lg`}
-                        style={{ backgroundColor: node.color }}
-                      >
-                        {loadingData ? (
-                          <svg className="animate-spin w-3 h-3" viewBox="0 0 24 24" fill="none">
-                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                          </svg>
-                        ) : (
-                          node.count
-                        )}
-                      </div>
-                      <span className="text-2xl mb-1">{node.icon}</span>
-                      <span className="text-white text-[12px] font-semibold tracking-wide">
-                        {node.label}
+                <div className="mt-3 text-center">
+                  <h2 className="text-text-primary text-[22px] font-semibold tracking-tight">
+                    {selectedStudent.name}
+                  </h2>
+                  <div className="flex items-center justify-center gap-2 mt-1.5">
+                    {loadingData ? (
+                      <span className="inline-flex items-center gap-1.5 bg-surface-container text-text-secondary text-[12px] font-medium px-3 py-0.5 rounded-full border border-border-light">
+                        <span className="w-2 h-2 rounded-full bg-primary animate-pulse-dot" />
+                        Loading
                       </span>
-                    </button>
+                    ) : (
+                      <>
+                        <span
+                          className={`inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border text-[12px] font-medium ${
+                            selectedStudent.status.toLowerCase() === "in progress"
+                              ? "bg-success-light text-success border-success/25"
+                              : "bg-surface-container text-text-secondary border-border-light"
+                          }`}
+                        >
+                          {selectedStudent.status.toLowerCase() === "in progress" && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-success" />
+                          )}
+                          {selectedStudent.status}
+                        </span>
+                        <button
+                          onClick={handleChangeStudent}
+                          className="inline-flex items-center justify-center w-6 h-6 text-text-muted hover:text-text-primary rounded-md hover:bg-surface-container transition-colors cursor-pointer"
+                          aria-label="Change student"
+                          title="Change student"
+                        >
+                          <X size={14} />
+                        </button>
+                      </>
+                    )}
                   </div>
-                ))}
+                </div>
               </div>
 
-              {/* Generate Link Button */}
-              <button
-                onClick={() => setShowGenerateLinkModal(true)}
-                className="absolute bottom-[28px] left-10 w-14 h-14 bg-success text-white rounded-full hover:bg-success/80 transition-all shadow-lg flex items-center justify-center text-xl"
-                title="Generate Share Link"
-              >
-                🔗
-              </button>
-            </>
-          ) : (
-            <div className="text-center">
-              <h2 className="text-white text-[32px] font-bold mb-4">
-                Welcome to Studento Education
-              </h2>
-              <p className="text-text-muted text-[16px] mb-8">
-                Select a student to view their data and generate a share link
-              </p>
-              <button
-                onClick={() => setShowSelectorModal(true)}
-                className="px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-container transition-colors text-[14px] font-semibold"
-              >
-                Select Student
-              </button>
+              {/* Orbit nodes */}
+              {orbitNodes.map(({ label, Icon, count, accent, pos, rotate, badgeLeft, onClick }) => (
+                <div key={label} className={`absolute ${pos}`}>
+                  <div
+                    className="orbit-connector w-45"
+                    style={{ transform: `rotate(${rotate})` }}
+                  />
+                  <button
+                    onClick={onClick}
+                    className="relative z-10 w-24 h-24 bg-white dark:bg-surface-gray-dark border border-border-light rounded-xl flex flex-col items-center justify-center shadow-sm taste-card cursor-pointer"
+                  >
+                    <div
+                      className={`absolute -top-2 ${badgeLeft ? "-left-2" : "-right-2"} min-w-6 h-6 px-1.5 rounded-full flex items-center justify-center text-white text-[11px] font-mono-tabular font-medium`}
+                      style={{ backgroundColor: accent }}
+                    >
+                      {loadingData ? "…" : count}
+                    </div>
+                    <Icon size={22} strokeWidth={1.6} className="text-text-primary mb-1.5" />
+                    <span className="text-text-secondary text-[12px] font-medium">
+                      {label}
+                    </span>
+                  </button>
+                </div>
+              ))}
             </div>
-          )}
-        </>
+
+            {/* Share Link Action */}
+            <button
+              onClick={() => setShowGenerateLinkModal(true)}
+              className="absolute bottom-7 left-8 h-11 px-4 bg-primary text-white rounded-lg hover:bg-primary-hover active:scale-[0.99] transition-all inline-flex items-center gap-2 text-[14px] font-medium cursor-pointer"
+              title="Generate Share Link"
+            >
+              <Link2 size={16} />
+              <span>Share link</span>
+            </button>
+          </>
+        ) : (
+          <div className="max-w-lg w-full bg-white dark:bg-surface-gray-dark border border-border-light rounded-2xl p-8 sm:p-10 text-left taste-enter shadow-sm">
+            <div className="flex items-center justify-between mb-6">
+              <BrandMark size={32} />
+              <span className="font-mono-tabular text-[13px] text-text-muted">
+                {activeCount} active / {students.length} total
+              </span>
+            </div>
+            <h2 className="text-text-primary text-[28px] sm:text-[32px] font-medium leading-[1.15] mb-3">
+              Student progress explorer
+            </h2>
+            <p className="text-text-secondary text-[16px] leading-[1.55] mb-7">
+              Select a student to inspect completed homework, review cohort sessions, and generate a time-limited share link.
+            </p>
+            <button
+              onClick={() => setShowSelectorModal(true)}
+              className="h-11 px-5 bg-primary text-white rounded-lg hover:bg-primary-hover active:scale-[0.99] transition-all inline-flex items-center gap-2 text-[15px] font-medium cursor-pointer"
+            >
+              <UserSearch size={17} />
+              <span>Select student</span>
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Modals */}

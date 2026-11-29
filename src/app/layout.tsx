@@ -2,18 +2,20 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Studento Education – Навчальний Простір",
-  description: "AI-Driven Learning Platform",
+  title: "Studento Education — Cohort & Lesson Workspace",
+  description: "Course management workspace for cohorts, lessons, homework, and student progress.",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="uk" className="h-full dark">
+    <html lang="uk" data-type="software" data-radius="soft" className="h-full" suppressHydrationWarning>
       <head>
+        <meta name="page-type" content="software" />
+        <meta name="site-kind" content="software" />
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#ffffff" />
+        <meta name="theme-color" content="#f7f7f5" />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{if(localStorage.getItem('studento.theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}})();`,
