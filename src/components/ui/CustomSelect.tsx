@@ -33,7 +33,7 @@ export function CustomSelect({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className={`w-full border border-border-light rounded-lg px-3 py-2 text-[14px] text-left bg-white dark:bg-surface-gray-dark text-text-primary flex items-center justify-between gap-2 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors cursor-pointer ${className}`}
+        className={`w-full border border-border-light rounded-lg px-3 py-2 text-[14px] text-left bg-white dark:bg-surface-gray-dark text-text-primary flex items-center justify-between gap-2 outline-none transition-colors cursor-pointer ${className}`}
       >
         <span className="truncate text-text-primary">
           {selected?.label ?? "—"}

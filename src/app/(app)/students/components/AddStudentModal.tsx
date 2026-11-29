@@ -64,7 +64,7 @@ export default function AddStudentModal({ uniqueGroups, onClose }: Props) {
   }
 
   const field = (className = "") =>
-    `mt-1 w-full px-3 py-2 bg-white dark:bg-surface-gray-dark text-text-primary placeholder:text-text-muted border border-border-light rounded-lg text-[14px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors ${className}`;
+    `mt-1 w-full px-3 py-2 bg-white dark:bg-surface-gray-dark text-text-primary placeholder:text-text-muted border border-border-light rounded-lg text-[14px] outline-none transition-colors ${className}`;
   const label =
     "text-[12px] font-semibold text-text-secondary uppercase tracking-wider";
 

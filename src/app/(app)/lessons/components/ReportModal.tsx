@@ -3,13 +3,18 @@
 import { useEffect, useState } from "react";
 import { X, Copy, Check } from "lucide-react";
 import type { Lesson } from "@/lib/types";
+import { buildLessonReport, type ReportPeriod } from "@/lib/lesson-report";
 
 interface Props {
   lessons: Lesson[];
   onClose: () => void;
 }
 
-type Period = "first-half" | "full-month";
+const PERIOD_OPTIONS: { id: ReportPeriod; label: (lastDay: number) => string }[] = [
+  { id: "first-half", label: () => "1 – 15" },
+  { id: "second-half", label: (lastDay) => `15 – ${lastDay}` },
+  { id: "full-month", label: (lastDay) => `1 – ${lastDay}` },
+];
 
 export default function ReportModal({ lessons, onClose }: Props) {
   useEffect(() => {
@@ -19,26 +24,10 @@ export default function ReportModal({ lessons, onClose }: Props) {
     };
   }, []);
 
-  const [period, setPeriod] = useState<Period>("first-half");
+  const [period, setPeriod] = useState<ReportPeriod>("first-half");
   const [copied, setCopied] = useState(false);
 
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = now.getMonth();
-  const lastDay = new Date(year, month + 1, 0).getDate();
-  const toDay = period === "first-half" ? 15 : lastDay;
-  const monthStr = String(month + 1).padStart(2, "0");
-  const fromDate = `${year}-${monthStr}-01`;
-  const toDate = `${year}-${monthStr}-${String(toDay).padStart(2, "0")}`;
-
-  const periodLessons = lessons.filter(
-    (l) => l.date >= fromDate && l.date <= toDate,
-  );
-  const count = periodLessons.length;
-  const totalHours = periodLessons.reduce((sum, l) => sum + (l.hours ?? 2), 0);
-  const payment = 450 * totalHours;
-
-  const reportText = `Привіт, @ol_nyk\n${count} занять по 2 год, 450*${totalHours}=${payment}`;
+  const { lastDay, reportText } = buildLessonReport(lessons, period);
 
   async function handleCopy() {
     await navigator.clipboard.writeText(reportText);
@@ -69,18 +58,18 @@ export default function ReportModal({ lessons, onClose }: Props) {
         </div>
 
         <div className="p-6">
-          <div className="flex gap-2 mb-5">
-            {(["first-half", "full-month"] as const).map((p) => (
+          <div className="grid grid-cols-3 gap-2 mb-5">
+            {PERIOD_OPTIONS.map((option) => (
               <button
-                key={p}
-                onClick={() => setPeriod(p)}
-                className={`flex-1 h-10 rounded-lg border text-[13px] font-medium font-mono-tabular transition-colors cursor-pointer ${
-                  period === p
+                key={option.id}
+                onClick={() => setPeriod(option.id)}
+                className={`h-10 rounded-lg border text-[13px] font-medium font-mono-tabular transition-colors cursor-pointer ${
+                  period === option.id
                     ? "border-primary bg-primary-container text-primary"
                     : "border-border-light bg-white dark:bg-surface-gray-dark text-text-secondary hover:bg-surface-container"
                 }`}
               >
-                {p === "first-half" ? "1 – 15" : `1 – ${lastDay}`}
+                {option.label(lastDay)}
               </button>
             ))}
           </div>

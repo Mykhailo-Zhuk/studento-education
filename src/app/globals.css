@@ -143,10 +143,17 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 
-/* Focus visibility — crisp ring matching primary accent */
-:where(a, button, input, select, textarea):focus-visible {
+/* Focus visibility — crisp ring for keyboard navigation on controls, none on text inputs */
+:where(a, button, select):focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+
+input:focus,
+input:focus-visible,
+textarea:focus,
+textarea:focus-visible {
+  outline: none;
 }
 
 /* Subtle quiet lift on interactive cards */
