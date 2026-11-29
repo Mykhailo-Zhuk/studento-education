@@ -44,6 +44,10 @@ next-env.d.ts
 # tooling
 .codegraph/
 .reasonix/
+.fallow/
+playwright-report/
+test-results/
+.taste-skill/
 
 # backup data with student PII
 supabase/seed_from_backup.sql

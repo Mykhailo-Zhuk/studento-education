@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
+  "duplicates": {
+    "minOccurrences": 3
+  },
+  "boundaries": {
+    "zones": [
+      { "name": "app", "patterns": ["src/app/**"] },
+      { "name": "components", "patterns": ["src/components/**"] },
+      { "name": "contexts", "patterns": ["src/contexts/**"] },
+      { "name": "lib", "patterns": ["src/lib/**"] }
+    ],
+    "rules": [
+      { "from": "lib", "allow": ["lib"] },
+      { "from": "contexts", "allow": ["contexts", "lib"] },
+      { "from": "components", "allow": ["components", "contexts", "lib"] },
+      { "from": "app", "allow": ["app", "components", "contexts", "lib"] }
+    ]
+  },
+  "rules": {},
+  "ignorePatterns": ["tests/**", ".taste-skill/**"]
+}
