@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /*
  * design-taste-frontend system
@@ -64,6 +65,7 @@
 }
 
 :root {
+  color-scheme: light;
   --p-bg: #f7f7f5;
   --p-surface: #ebebe8;
   --p-ink: #141413;
@@ -76,6 +78,7 @@
 }
 
 html.dark {
+  color-scheme: dark;
   --color-surface: #141413;
   --color-bg-light: #141413;
   --color-surface-gray-light: #1c1c1a;
