@@ -5,8 +5,8 @@ import { loadStudentInstructions } from "@/lib/ai-instructions";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const DEEPSEEK_URL = "https://api.deepseek.com/chat/completions";
-const MODEL = "deepseek-v4-flash";
+const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
+const MODEL = process.env.OPENROUTER_MODEL ?? "deepseek/deepseek-v4-flash";
 
 // ── GitHub helpers ─────────────────────────────────────────────────────────────
 
@@ -75,7 +75,7 @@ async function fetchGHContent(title: string, type: string) {
   return { folder, files: files.filter(Boolean) };
 }
 
-// ── DeepSeek ───────────────────────────────────────────────────────────────────
+// ── OpenRouter ─────────────────────────────────────────────────────────────────
 
 interface OAIToolCall { id: string; type: "function"; function: { name: string; arguments: string }; }
 interface OAIMessage { role: "system" | "user" | "assistant" | "tool"; content: string | null; tool_calls?: OAIToolCall[]; tool_call_id?: string; }
@@ -104,22 +104,24 @@ const TOOL_STATUS: Record<string, string> = {
   get_lesson_content: "Завантажую матеріали уроку...",
 };
 
-async function callDeepSeek(messages: OAIMessage[], withTools: boolean): Promise<OAIResponse> {
+async function callOpenRouter(messages: OAIMessage[], withTools: boolean): Promise<OAIResponse> {
   const body: Record<string, unknown> = { model: MODEL, messages };
   if (withTools) { body.tools = tools; body.tool_choice = "auto"; }
-  const res = await fetch(DEEPSEEK_URL, {
+  const res = await fetch(OPENROUTER_URL, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${process.env.DEEPSEEK_API_KEY}`,
+      Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
       "Content-Type": "application/json",
+      "X-Title": "Studento Education",
     },
     body: JSON.stringify(body),
+    signal: AbortSignal.timeout(60_000),
   });
   const data = (await res.json().catch(() => null)) as OAIResponse | null;
   if (!res.ok && !data) {
-    return { choices: [], error: { message: `DeepSeek request failed with HTTP ${res.status}` } };
+    return { choices: [], error: { message: `OpenRouter request failed with HTTP ${res.status}` } };
   }
-  return data ?? { choices: [], error: { message: `DeepSeek request failed with HTTP ${res.status}` } };
+  return data ?? { choices: [], error: { message: `OpenRouter request failed with HTTP ${res.status}` } };
 }
 
 // ── Route ──────────────────────────────────────────────────────────────────────
@@ -147,6 +149,19 @@ export async function POST(req: Request, { params }: Params) {
         type: "error",
         text: error instanceof Error ? error.message : "Invalid request payload",
       })}\n\n`,
+      {
+        headers: {
+          "Content-Type": "text/event-stream",
+          "Cache-Control": "no-cache",
+          Connection: "keep-alive",
+        },
+      },
+    );
+  }
+
+  if (!process.env.OPENROUTER_API_KEY) {
+    return new Response(
+      `data: ${JSON.stringify({ type: "error", text: "OPENROUTER_API_KEY not configured" })}\n\n`,
       {
         headers: {
           "Content-Type": "text/event-stream",
@@ -247,7 +262,7 @@ IMPORTANT: Only answer based on what you know from the context and lesson materi
         ];
 
         for (let turn = 0; turn < 4; turn++) {
-          const resp = await callDeepSeek(currentMessages, true);
+          const resp = await callOpenRouter(currentMessages, true);
           if (resp.error) { send({ type: "error", text: resp.error.message }); break; }
           const choice = resp.choices?.[0];
           if (!choice) { send({ type: "error", text: "No response" }); break; }

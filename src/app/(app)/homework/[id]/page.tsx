@@ -1,5 +1,7 @@
-import { supabase } from "@/lib/supabase";
+import { createSupabaseServerClient } from "@/lib/supabase-server";
 import HomeworkDetailClient from "./HomeworkDetailClient";
+
+export const dynamic = "force-dynamic";
 
 export default async function HomeworkDetailPage({
   params,
@@ -7,6 +9,7 @@ export default async function HomeworkDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const supabase = await createSupabaseServerClient();
   const { data: homework } = await supabase
     .from("homework")
     .select("*")

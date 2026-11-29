@@ -44,3 +44,6 @@ next-env.d.ts
 # tooling
 .codegraph/
 .reasonix/
+
+# backup data with student PII
+supabase/seed_from_backup.sql

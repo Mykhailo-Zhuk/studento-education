@@ -5,8 +5,8 @@ import { loadAdminInstructions } from "@/lib/ai-instructions";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const DEEPSEEK_URL = "https://api.deepseek.com/chat/completions";
-const MODEL = "deepseek-v4-flash";
+const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
+const MODEL = process.env.OPENROUTER_MODEL ?? "deepseek/deepseek-v4-flash";
 
 // ── GitHub helpers (mirrors github-content/route.ts) ──────────────────────────
 
@@ -705,15 +705,16 @@ async function executeTool(name: string, input: Record<string, unknown>): Promis
   }
 }
 
-// ── DeepSeek call ──────────────────────────────────────────────────────────────
+// ── OpenRouter call ────────────────────────────────────────────────────────────
 
-async function callDeepSeek(messages: OAIMessage[]): Promise<OAIResponse> {
-  const apiKey = process.env.DEEPSEEK_API_KEY;
-  const res = await fetch(DEEPSEEK_URL, {
+async function callOpenRouter(messages: OAIMessage[]): Promise<OAIResponse> {
+  const apiKey = process.env.OPENROUTER_API_KEY;
+  const res = await fetch(OPENROUTER_URL, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
+      "X-Title": "Studento Education",
     },
     body: JSON.stringify({
       model: MODEL,
@@ -721,12 +722,13 @@ async function callDeepSeek(messages: OAIMessage[]): Promise<OAIResponse> {
       tools,
       tool_choice: "auto",
     }),
+    signal: AbortSignal.timeout(60_000),
   });
   const data = (await res.json().catch(() => null)) as OAIResponse | null;
   if (!res.ok && !data) {
-    return { choices: [], error: { message: `DeepSeek request failed with HTTP ${res.status}` } };
+    return { choices: [], error: { message: `OpenRouter request failed with HTTP ${res.status}` } };
   }
-  return data ?? { choices: [], error: { message: `DeepSeek request failed with HTTP ${res.status}` } };
+  return data ?? { choices: [], error: { message: `OpenRouter request failed with HTTP ${res.status}` } };
 }
 
 // ── System prompt ──────────────────────────────────────────────────────────────
@@ -824,9 +826,9 @@ export async function POST(req: Request) {
     });
   }
 
-  if (!process.env.DEEPSEEK_API_KEY) {
+  if (!process.env.OPENROUTER_API_KEY) {
     return new Response(
-      `data: ${JSON.stringify({ type: "error", text: "DEEPSEEK_API_KEY not configured" })}\n\n`,
+      `data: ${JSON.stringify({ type: "error", text: "OPENROUTER_API_KEY not configured" })}\n\n`,
       {
         headers: {
           "Content-Type": "text/event-stream",
@@ -851,7 +853,7 @@ export async function POST(req: Request) {
         ];
 
         for (let turn = 0; turn < 6; turn++) {
-          const response = await callDeepSeek(currentMessages);
+          const response = await callOpenRouter(currentMessages);
 
           if (response.error) {
             send({ type: "error", text: response.error.message });
