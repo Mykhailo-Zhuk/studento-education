@@ -74,7 +74,7 @@ export function HomeworkDots({
           <div
             key={r.id}
             title={`${label}: ${r.completed ? "Done" : "Not done"}`}
-            className={`w-5 h-5 rounded-full border-2 border-white shrink-0 ${i > 0 ? "-ml-2" : ""} ${r.completed ? "bg-success" : "bg-border-light"}`}
+            className={`w-5 h-5 rounded-full border-2 border-white dark:border-surface-gray-light shrink-0 ${i > 0 ? "-ml-2" : ""} ${r.completed ? "bg-success dark:bg-[#237a46]" : "bg-border-light dark:bg-surface-container-high"}`}
           />
         );
       })}

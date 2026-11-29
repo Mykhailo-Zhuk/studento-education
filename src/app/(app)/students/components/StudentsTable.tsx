@@ -846,7 +846,7 @@ export default function StudentsTable({
                           {s.initials}
                         </div>
                         <div
-                          className={`absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 ${s.statusOnline} border-2 border-white rounded-full`}
+                          className={`absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 ${s.statusOnline} border-2 border-white dark:border-surface-gray-light rounded-full`}
                         />
                       </div>
                       <div>
