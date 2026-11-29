@@ -106,7 +106,7 @@ export default function StudentsFilters({
             title="Choose columns"
             className={`p-2 border rounded-lg transition-colors text-text-secondary ${
               colPickerOpen
-                ? "border-primary bg-[#f3e8ff] text-primary"
+                ? "border-primary bg-primary-container text-primary"
                 : "border-border-light hover:bg-surface-gray-light"
             }`}
           >

@@ -121,7 +121,7 @@ export default function LessonModal({
   }
 
   const inputCls =
-    "w-full border border-border-light rounded-lg px-3 py-2 text-[14px] focus:outline-none focus:ring-2 focus:ring-primary/20";
+    "w-full bg-white dark:bg-surface-gray-dark text-text-primary placeholder:text-text-muted border border-border-light rounded-lg px-3 py-2 text-[14px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors";
 
   return (
     <div

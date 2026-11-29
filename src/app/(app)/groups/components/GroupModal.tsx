@@ -81,6 +81,9 @@ export default function GroupModal({ group, onClose, onSaved }: Props) {
     onSaved();
   }
 
+  const inputCls =
+    "mt-1 w-full px-3 py-2 bg-white dark:bg-surface-gray-dark text-text-primary placeholder:text-text-muted border border-border-light rounded-lg text-[14px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors";
+
   return (
     <div
       className="fixed inset-0 z-70 flex items-center justify-center pb-20 modal-overlay"
@@ -119,7 +122,7 @@ export default function GroupModal({ group, onClose, onSaved }: Props) {
               value={form.name}
               onChange={(e) => set("name", e.target.value)}
               placeholder="Group name"
-              className="mt-1 w-full px-3 py-2 border border-border-light rounded-lg text-[14px] outline-none focus:border-primary"
+              className={inputCls}
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -158,7 +161,7 @@ export default function GroupModal({ group, onClose, onSaved }: Props) {
                 type="date"
                 value={form.started}
                 onChange={(e) => set("started", e.target.value)}
-                className="mt-1 w-full px-3 py-2 border border-border-light rounded-lg text-[14px] outline-none focus:border-primary"
+                className={inputCls}
               />
             </div>
             <div className="flex flex-col gap-1">
@@ -169,7 +172,7 @@ export default function GroupModal({ group, onClose, onSaved }: Props) {
                 type="date"
                 value={form.finished}
                 onChange={(e) => set("finished", e.target.value)}
-                className="mt-1 w-full px-3 py-2 border border-border-light rounded-lg text-[14px] outline-none focus:border-primary"
+                className={inputCls}
               />
             </div>
           </div>
@@ -181,7 +184,7 @@ export default function GroupModal({ group, onClose, onSaved }: Props) {
               value={form.schedule_time}
               onChange={(e) => set("schedule_time", e.target.value)}
               placeholder="e.g. Mon/Wed 18:00"
-              className="mt-1 w-full px-3 py-2 border border-border-light rounded-lg text-[14px] outline-none focus:border-primary"
+              className={inputCls}
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -193,7 +196,7 @@ export default function GroupModal({ group, onClose, onSaved }: Props) {
                 value={form.journal_url}
                 onChange={(e) => set("journal_url", e.target.value)}
                 placeholder="https://..."
-                className="mt-1 w-full px-3 py-2 border border-border-light rounded-lg text-[14px] outline-none focus:border-primary"
+                className={inputCls}
               />
             </div>
             <div className="flex flex-col gap-1">
@@ -204,7 +207,7 @@ export default function GroupModal({ group, onClose, onSaved }: Props) {
                 value={form.telegram_url}
                 onChange={(e) => set("telegram_url", e.target.value)}
                 placeholder="https://t.me/..."
-                className="mt-1 w-full px-3 py-2 border border-border-light rounded-lg text-[14px] outline-none focus:border-primary"
+                className={inputCls}
               />
             </div>
           </div>
@@ -216,14 +219,14 @@ export default function GroupModal({ group, onClose, onSaved }: Props) {
               value={form.notes}
               onChange={(e) => set("notes", e.target.value)}
               rows={3}
-              className="mt-1 w-full px-3 py-2 border border-border-light rounded-lg text-[14px] outline-none focus:border-primary resize-none"
+              className={`${inputCls} resize-none`}
             />
           </div>
         <div className="flex gap-3 px-8 py-6 shrink-0 border-t border-border-light">
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 px-4 py-2.5 border border-border-light rounded-lg text-[14px] hover:bg-surface-gray-light"
+            className="flex-1 px-4 py-2.5 border border-border-light rounded-lg text-[14px] text-text-secondary hover:bg-surface-gray-light transition-colors"
           >
             Cancel
           </button>

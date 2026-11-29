@@ -216,7 +216,7 @@ function HomeworkModal({
   }
 
   const inputCls =
-    "w-full border border-border-light rounded-lg px-3 py-2 text-[14px] focus:outline-none focus:ring-2 focus:ring-primary/20";
+    "w-full bg-white dark:bg-surface-gray-dark text-text-primary placeholder:text-text-muted border border-border-light rounded-lg px-3 py-2 text-[14px] outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-colors";
 
   return (
     <div
@@ -241,7 +241,7 @@ function HomeworkModal({
 
         <form onSubmit={handleSubmit} className="px-6 py-4 flex flex-col gap-4">
           {error && (
-            <p className="text-red-500 text-[13px] bg-red-50 px-3 py-2 rounded-lg">
+            <p className="text-error text-[13px] bg-error-light px-3 py-2 rounded-lg">
               {error}
             </p>
           )}
