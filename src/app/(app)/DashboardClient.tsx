@@ -28,6 +28,8 @@ import type {
 interface DashboardClientProps {
   students: Student[];
   groups?: Group[];
+  lessons?: Lesson[];
+  homework?: Homework[];
   totalLessons?: number;
   totalHomework?: number;
   recentLessons?: Lesson[];
@@ -36,9 +38,11 @@ interface DashboardClientProps {
 export default function DashboardClient({
   students,
   groups = [],
-  totalLessons = 0,
-  totalHomework = 0,
-  recentLessons = [],
+  lessons = [],
+  homework = [],
+  totalLessons = lessons.length,
+  totalHomework = homework.length,
+  recentLessons = lessons.slice(0, 6),
 }: DashboardClientProps) {
   const [showSelectorModal, setShowSelectorModal] = useState(false);
   const [showGenerateLinkModal, setShowGenerateLinkModal] = useState(false);
@@ -47,6 +51,8 @@ export default function DashboardClient({
     "homework" | "lessons" | "group" | "students" | "report"
   >("homework");
   const [rosterQuery, setRosterQuery] = useState("");
+  const [retryCount, setRetryCount] = useState(0);
+  const [fetchError, setFetchError] = useState<string | null>(null);
 
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(
     () =>
@@ -61,23 +67,23 @@ export default function DashboardClient({
   useEffect(() => {
     if (!selectedStudent) return;
     const student = selectedStudent;
-    let cancelled = false;
+    const controller = new AbortController();
 
     async function fetchStudentData() {
       setLoadingData(true);
-      setSelectedStudentData(null);
+      setFetchError(null);
       try {
-        const [allGroups, lessons, homework, records] = await Promise.all([
-          fetch("/api/groups").then((r) => r.json()) as Promise<Group[]>,
-          fetch("/api/lessons").then((r) => r.json()) as Promise<Lesson[]>,
-          fetch("/api/homework").then((r) => r.json()) as Promise<Homework[]>,
-          fetch(`/api/students/${student.id}/homework`).then((r) =>
-            r.json(),
-          ) as Promise<StudentHomeworkRecord[]>,
-        ]);
-        if (cancelled) return;
+        const res = await fetch(`/api/students/${student.id}/homework`, {
+          signal: controller.signal,
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const raw = (await res.json()) as unknown;
+        if (controller.signal.aborted) return;
 
-        const group = allGroups.find((g) => g.name === student.group_name);
+        const records = Array.isArray(raw) ? (raw as StudentHomeworkRecord[]) : [];
+        const group = groups.find((g) => g.name === student.group_name) ?? null;
         const studentLessons = lessons.filter(
           (l) => l.group_name === student.group_name,
         );
@@ -90,23 +96,26 @@ export default function DashboardClient({
 
         setSelectedStudentData({
           student,
-          group: group || null,
+          group,
           lessons: studentLessons,
           homework: studentHomework,
           studentHomeworkRecords: studentRecords,
         });
       } catch (error) {
-        console.error("Failed to fetch student data:", error);
+        if (controller.signal.aborted) return;
+        const message =
+          error instanceof Error ? error.message : "Could not load student records";
+        setFetchError(message);
       } finally {
-        if (!cancelled) setLoadingData(false);
+        if (!controller.signal.aborted) setLoadingData(false);
       }
     }
 
     fetchStudentData();
     return () => {
-      cancelled = true;
+      controller.abort();
     };
-  }, [selectedStudent]);
+  }, [selectedStudent, groups, lessons, homework, retryCount]);
 
   const handleSelectStudent = (student: Student) => {
     setSelectedStudent(student);
@@ -419,6 +428,18 @@ export default function DashboardClient({
                       {loadingData ? "Loading…" : "Progress report"}
                     </button>
                   </div>
+
+                  {fetchError && (
+                    <div className="px-6 py-3 bg-error-light border-b border-error/20 flex items-center justify-between gap-3 text-[13px] text-error">
+                      <span>Could not load homework records ({fetchError}).</span>
+                      <button
+                        onClick={() => setRetryCount((c) => c + 1)}
+                        className="px-2.5 py-1 rounded-md bg-white dark:bg-surface-gray-dark border border-error/30 text-error font-medium hover:opacity-80 cursor-pointer shrink-0"
+                      >
+                        Retry
+                      </button>
+                    </div>
+                  )}
 
                   {/* Clean horizontal .rows inspector */}
                   <div className="divide-y divide-border-light">

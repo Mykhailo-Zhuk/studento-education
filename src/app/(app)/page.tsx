@@ -31,6 +31,8 @@ export default async function DashboardPage() {
     <DashboardClient
       students={students}
       groups={groups}
+      lessons={lessons}
+      homework={homework}
       totalLessons={lessons.length}
       totalHomework={homework.length}
       recentLessons={lessons.slice(0, 6)}
