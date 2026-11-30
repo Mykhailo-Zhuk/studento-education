@@ -1,11 +1,11 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Unbounded:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
  * design-taste-frontend system
  * Kind: software (saas)
- * Deal: palette mint-emerald (#f7f7f5 / #ebebe8 / #141413 / #1f6b3a) + hanken (Hanken Grotesk + DM Mono) + radius soft
+ * Deal: palette mint-emerald (#f7f7f5 / #ebebe8 / #141413 / #1f6b3a) + Unbounded + DM Mono + radius soft
  */
 @theme {
   /* Brand / primary — deep forest emerald accent (zero pink, zero violet) */
@@ -57,9 +57,13 @@
   --spacing-sidebar: 256px;
   --spacing-topbar: 64px;
 
-  /* Typography — Hanken Grotesk + DM Mono */
+  /* Typography — Unbounded + DM Mono */
+  --font-sans:
+    "Unbounded", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-family-sans:
-    "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    "Unbounded", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:
+    "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --font-family-mono:
     "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
