@@ -1,6 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { mockFrom } = vi.hoisted(() => ({ mockFrom: vi.fn() }));
+const { mockFrom, mockRequireAdminUser } = vi.hoisted(() => ({
+  mockFrom: vi.fn(),
+  mockRequireAdminUser: vi.fn<() => Promise<Response | null>>(async () => null),
+}));
+
+vi.mock("@/lib/api-auth", () => ({
+  requireAdminUser: mockRequireAdminUser,
+}));
 
 vi.mock("@/lib/supabase-admin", () => ({
   getSupabaseAdmin: () => ({ from: mockFrom }),
@@ -12,6 +19,8 @@ import { GET as viewByToken } from "@/app/api/view/[token]/route";
 describe("API /api/student-tokens & /api/view/[token] integration", () => {
   beforeEach(() => {
     mockFrom.mockReset();
+    mockRequireAdminUser.mockReset();
+    mockRequireAdminUser.mockResolvedValue(null);
   });
 
   it("rejects token creation without expires_hours or target", async () => {
@@ -173,13 +182,18 @@ describe("API /api/student-tokens & /api/view/[token] integration", () => {
         };
       }
       if (table === "student_homework_records") {
+        const rows = [
+          { id: "r1", student_id: "st-1", homework_id: "hw-1", date: "2026-03-22", completed: true },
+          { id: "r2", student_id: "st-1", homework_id: "hw-2", date: "2026-03-29", completed: false },
+        ];
         return {
-          select: async () => ({
-            data: [
-              { id: "r1", student_id: "st-1", homework_id: "hw-1", date: "2026-03-22", completed: true },
-              { id: "r2", student_id: "st-1", homework_id: "hw-2", date: "2026-03-29", completed: false },
-            ],
-            error: null,
+          select: () => ({
+            in: () => ({
+              range: async (from: number, to: number) => ({
+                data: rows.slice(from, to + 1),
+                error: null,
+              }),
+            }),
           }),
         };
       }
@@ -205,5 +219,97 @@ describe("API /api/student-tokens & /api/view/[token] integration", () => {
     });
     expect(json.privateStudent.github_username).toBe("alice-dev");
     expect(json.studentHomeworkDetails).toHaveLength(2);
+  });
+
+  it("paginates group homework records beyond 1000 rows without truncation", async () => {
+    const futureIso = new Date(Date.now() + 86_400_000).toISOString();
+    const totalRows = 1205;
+    const allRows = Array.from({ length: totalRows }, (_, i) => ({
+      id: `r-${i}`,
+      student_id: "st-1",
+      homework_id: i === 1204 ? "hw-late" : "hw-1",
+      date: "2026-05-01",
+      completed: true,
+    }));
+
+    mockFrom.mockImplementation((table: string) => {
+      if (table === "student_tokens") {
+        return {
+          select: () => ({
+            eq: () => ({
+              single: async () => ({
+                data: { id: "tok-big", student_id: "grp-15", expires_at: futureIso },
+                error: null,
+              }),
+            }),
+          }),
+        };
+      }
+      if (table === "groups") {
+        return {
+          select: () => ({
+            eq: () => ({
+              single: async () => ({
+                data: { id: "grp-15", name: "Group 15", type: "React", status: "In progress" },
+                error: null,
+              }),
+            }),
+          }),
+        };
+      }
+      if (table === "students") {
+        return {
+          select: () => ({
+            eq: () => ({
+              order: async () => ({
+                data: [{ id: "st-1", name: "Alice", status: "In progress", github_username: "a", started: "2026-01-01" }],
+                error: null,
+              }),
+            }),
+          }),
+        };
+      }
+      if (table === "lessons") {
+        return { select: () => ({ eq: () => ({ order: async () => ({ data: [], error: null }) }) }) };
+      }
+      if (table === "homework") {
+        return {
+          select: () => ({
+            eq: () => ({
+              order: async () => ({
+                data: [
+                  { id: "hw-1", title: "HW 1", date: "2026-03-22" },
+                  { id: "hw-late", title: "HW Late", date: "2026-05-01" },
+                ],
+                error: null,
+              }),
+            }),
+          }),
+        };
+      }
+      if (table === "student_homework_records") {
+        return {
+          select: () => ({
+            in: () => ({
+              range: async (from: number, to: number) => ({
+                data: allRows.slice(from, to + 1),
+                error: null,
+              }),
+            }),
+          }),
+        };
+      }
+      throw new Error(`Unexpected table ${table}`);
+    });
+
+    const res = await viewByToken(
+      new Request("http://localhost/api/view/tok-big"),
+      { params: Promise.resolve({ token: "tok-big" }) },
+    );
+    expect(res.status).toBe(200);
+    const json = (await res.json()) as {
+      students: Array<{ totalCount: number; completedCount: number }>;
+    };
+    expect(json.students[0]).toMatchObject({ totalCount: 1205, completedCount: 1205 });
   });
 });

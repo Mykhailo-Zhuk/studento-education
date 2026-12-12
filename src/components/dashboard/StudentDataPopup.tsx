@@ -160,9 +160,11 @@ function MarkdownContent({ text }: { text: string }) {
 
 function HomeworkDetailView({
   homework,
+  shareToken,
   onBack,
 }: {
   homework: Homework;
+  shareToken?: string;
   onBack: () => void;
 }) {
   const [fetchStatus, setFetchStatus] = useState<
@@ -179,8 +181,11 @@ function HomeworkDetailView({
       setActiveFile("");
       setErrorMsg("");
 
+      const base = shareToken
+        ? `/api/view/${encodeURIComponent(shareToken)}/homework`
+        : "/api/homework/github-content";
       const res = await fetch(
-        `/api/homework/github-content?title=${slugify(homework.title)}&type=${slugify(homework.type)}`,
+        `${base}?title=${slugify(homework.title)}&type=${slugify(homework.type)}`,
       );
       const data = (await res.json()) as
         | { files: GitHubFile[]; folderPath: string }
@@ -201,7 +206,7 @@ function HomeworkDetailView({
       setErrorMsg("Network error");
       setFetchStatus("error");
     });
-  }, [homework.id, homework.group_name, homework.title, homework.type]);
+  }, [homework.id, homework.group_name, homework.title, homework.type, shareToken]);
 
   const activeContent = files.find((f) => f.name === activeFile)?.content ?? "";
 
@@ -275,6 +280,7 @@ function HomeworkDetailView({
 interface StudentDataPopupProps {
   onClose: () => void;
   type: "homework" | "lessons" | "group" | "students" | "report";
+  shareToken?: string;
   data: {
     student: Student;
     group: Group | null;
@@ -287,6 +293,7 @@ interface StudentDataPopupProps {
 export default function StudentDataPopup({
   onClose,
   type,
+  shareToken,
   data,
 }: StudentDataPopupProps) {
   const [selectedHomework, setSelectedHomework] = useState<Homework | null>(
@@ -588,6 +595,7 @@ export default function StudentDataPopup({
         {isDrillDown ? (
           <HomeworkDetailView
             homework={selectedHomework!}
+            shareToken={shareToken}
             onBack={() => setSelectedHomework(null)}
           />
         ) : (

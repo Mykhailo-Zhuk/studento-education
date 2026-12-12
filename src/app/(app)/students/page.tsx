@@ -1,5 +1,5 @@
 import TopBar from "@/components/layout/TopBar";
-import { getSupabaseAdmin } from "@/lib/supabase-admin";
+import { fetchAllTableRows, getSupabaseAdmin, type AdminTable } from "@/lib/supabase-admin";
 import type { Student, StudentHomeworkRecord, Homework } from "@/lib/types";
 import StudentsClient, { type StudentRow } from "./StudentsClient";
 
@@ -66,29 +66,11 @@ function gradeTrend(gradeNum: number): "up" | "down" | "flat" {
   return "down";
 }
 
-async function fetchAllHomeworkRecords(
-  db: ReturnType<typeof getSupabaseAdmin>,
-): Promise<StudentHomeworkRecord[]> {
-  const results: StudentHomeworkRecord[] = [];
-  const batchSize = 1000;
-  let from = 0;
-  while (true) {
-    const { data } = await (db
-      .from("student_homework_records")
-      .select("*")
-      .range(from, from + batchSize - 1) as unknown as Promise<{
-      data: StudentHomeworkRecord[] | null;
-    }>);
-    if (!data || data.length === 0) break;
-    results.push(...data);
-    if (data.length < batchSize) break;
-    from += batchSize;
-  }
-  return results;
-}
-
 export default async function StudentsPage() {
   const db = getSupabaseAdmin();
+  const recordsTable = db.from(
+    "student_homework_records",
+  ) as unknown as AdminTable<StudentHomeworkRecord>;
 
   const [{ data: students }, allRecords, { data: homeworks }] =
     await Promise.all([
@@ -96,7 +78,7 @@ export default async function StudentsPage() {
         data: Student[] | null;
         error: unknown;
       }>,
-      fetchAllHomeworkRecords(db),
+      fetchAllTableRows<StudentHomeworkRecord>(recordsTable),
       db
         .from("homework")
         .select("*")

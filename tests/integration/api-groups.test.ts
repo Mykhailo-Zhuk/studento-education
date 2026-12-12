@@ -1,6 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { mockFrom } = vi.hoisted(() => ({ mockFrom: vi.fn() }));
+const { mockFrom, mockRequireAdminUser } = vi.hoisted(() => ({
+  mockFrom: vi.fn(),
+  mockRequireAdminUser: vi.fn<() => Promise<Response | null>>(async () => null),
+}));
+
+vi.mock("@/lib/api-auth", () => ({
+  requireAdminUser: mockRequireAdminUser,
+}));
 
 vi.mock("@/lib/supabase-admin", () => ({
   getSupabaseAdmin: () => ({ from: mockFrom }),
@@ -12,6 +19,16 @@ import { DELETE, PATCH } from "@/app/api/groups/[id]/route";
 describe("API /api/groups integration", () => {
   beforeEach(() => {
     mockFrom.mockReset();
+    mockRequireAdminUser.mockReset();
+    mockRequireAdminUser.mockResolvedValue(null);
+  });
+
+  it("returns 401 when handler auth check fails", async () => {
+    mockRequireAdminUser.mockResolvedValueOnce(
+      Response.json({ error: "Unauthorized" }, { status: 401 }),
+    );
+    const res = await GET();
+    expect(res.status).toBe(401);
   });
 
   it("GET returns ordered list of groups", async () => {

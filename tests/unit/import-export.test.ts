@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { parseImportFile } from "@/lib/import-export";
+import {
+  escapeCsvCell,
+  parseImportFile,
+  sanitizeSpreadsheetCell,
+} from "@/lib/import-export";
 
 function makeFile(name: string, content: string, type = "text/plain"): File {
   const file = new File([content], name, { type });
@@ -50,5 +54,14 @@ describe("parseImportFile", () => {
   it("rejects unsupported file extensions", async () => {
     const file = makeFile("archive.txt", "hello");
     await expect(parseImportFile(file)).rejects.toThrow("Unsupported file type: .txt");
+  });
+
+  it("neutralizes spreadsheet formula prefixes during CSV/Excel export", () => {
+    expect(sanitizeSpreadsheetCell("=CMD()")).toBe("'=CMD()");
+    expect(sanitizeSpreadsheetCell("+1+2")).toBe("'+1+2");
+    expect(sanitizeSpreadsheetCell("-10")).toBe("'-10");
+    expect(sanitizeSpreadsheetCell("@SUM(A1)")).toBe("'@SUM(A1)");
+    expect(escapeCsvCell('=HYPERLINK("http://evil","x")')).toBe('"\'=HYPERLINK(""http://evil"",""x"")"');
+    expect(sanitizeSpreadsheetCell("Regular Name")).toBe("Regular Name");
   });
 });

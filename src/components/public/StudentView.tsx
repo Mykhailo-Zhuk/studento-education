@@ -6,7 +6,10 @@ import StudentDataPopup from "@/components/dashboard/StudentDataPopup";
 
 type PopupType = "homework" | "lessons" | "group" | "students" | "report";
 
-export default function StudentView(data: StudentBundle) {
+export default function StudentView({
+  shareToken,
+  ...data
+}: StudentBundle & { shareToken?: string }) {
   const { student, group, lessons, homework } = data;
   const [popupType, setPopupType] = useState<PopupType | null>(null);
 
@@ -65,6 +68,7 @@ export default function StudentView(data: StudentBundle) {
         <StudentDataPopup
           type={popupType}
           data={data}
+          shareToken={shareToken}
           onClose={() => setPopupType(null)}
         />
       )}

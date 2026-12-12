@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -203,6 +203,21 @@ function SettingsModal({
   );
 }
 
+const THEME_EVENT = "studento:theme-change";
+
+function subscribeTheme(onChange: () => void) {
+  window.addEventListener(THEME_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(THEME_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+function getThemeSnapshot() {
+  return document.documentElement.classList.contains("dark");
+}
+
 export default function TopBar({
   rightContent,
   searchPlaceholder,
@@ -216,13 +231,12 @@ export default function TopBar({
   const [showSettings, setShowSettings] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [user, setUser] = useState<SupabaseUser | null>(null);
-  const [darkMode, setDarkMode] = useState(false);
+  const darkMode = useSyncExternalStore(subscribeTheme, getThemeSnapshot, () => false);
 
   const notifsRef = useRef<HTMLDivElement>(null);
   const avatarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setDarkMode(document.documentElement.classList.contains("dark"));
     supabase.auth.getUser().then(({ data }) => setUser(data.user));
   }, []);
 
@@ -239,9 +253,9 @@ export default function TopBar({
 
   function toggleDarkMode() {
     const next = !darkMode;
-    setDarkMode(next);
     document.documentElement.classList.toggle("dark", next);
     localStorage.setItem("studento.theme", next ? "dark" : "light");
+    window.dispatchEvent(new Event(THEME_EVENT));
   }
 
   async function handleSignOut() {

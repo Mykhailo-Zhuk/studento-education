@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { Plus, UserPlus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { downloadJSON, downloadCSV, downloadExcel } from "@/lib/import-export";
 import ImportExportButtons from "@/components/ui/ImportExportButtons";
 import {
@@ -196,8 +196,9 @@ export default function StudentsClient({
   }
 
   async function handleImport(importedRows: Record<string, string>[]) {
+    let failed = 0;
     for (const row of importedRows) {
-      await fetch("/api/students", {
+      const res = await fetch("/api/students", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -205,7 +206,7 @@ export default function StudentsClient({
           telegram: row["Telegram"] ?? row["telegram"] ?? null,
           group_name: row["Group"] ?? row["group_name"] ?? "",
           type: row["Type"] ?? row["type"] ?? "",
-          status: row["Status"] ?? row["status"] ?? "active",
+          status: row["Status"] ?? row["status"] ?? "In progress",
           started:
             row["Started"] ??
             row["started"] ??
@@ -215,6 +216,10 @@ export default function StudentsClient({
           notes: row["Notes"] ?? row["notes"] ?? null,
         }),
       });
+      if (!res.ok) failed += 1;
+    }
+    if (failed > 0) {
+      window.alert(`Failed to import ${failed} student row(s)`);
     }
     window.location.reload();
   }

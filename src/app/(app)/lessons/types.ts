@@ -1,10 +1,6 @@
 export type LessonStatus = "live" | "pending" | "completed";
 
-export const BORDER_COLOR: Record<LessonStatus, string> = {
-  live: "border-l-primary",
-  pending: "border-l-warning-light",
-  completed: "border-l-success",
-};
+export { formatDisplayDate } from "@/lib/format";
 
 export const QUICK_STATUSES = [
   { value: "planning", label: "Planning", dot: "bg-warning", text: "text-warning" },
@@ -27,15 +23,6 @@ export function mapStatus(s: string): LessonStatus {
   if (l === "completed") return "completed";
   if (l === "live" || l === "in progress") return "live";
   return "pending";
-}
-
-export function formatDisplayDate(value: string | null): string {
-  if (!value) return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return `${String(date.getDate()).padStart(2, "0")}-${String(
-    date.getMonth() + 1,
-  ).padStart(2, "0")}-${date.getFullYear()}`;
 }
 
 export const EMPTY_FORM = {

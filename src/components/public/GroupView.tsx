@@ -207,7 +207,7 @@ export default function GroupView({ token, data }: Props) {
         {privateStudent && (
           <div className="bg-surface-gray-dark/40 border border-border-dark rounded-xl p-5">
             <h3 className="text-[12px] font-semibold uppercase tracking-widest text-text-muted mb-4">
-              Only yours
+              Selected student
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               <div>

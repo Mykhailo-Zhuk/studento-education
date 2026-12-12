@@ -26,6 +26,7 @@ import TopBar from "@/components/layout/TopBar";
 import HomeworkFilters from "./components/HomeworkFilters";
 import { useNotifications } from "@/contexts/notifications";
 import type { Homework } from "@/lib/types";
+import { formatDisplayDate } from "@/lib/format";
 import { downloadJSON, downloadCSV, downloadExcel } from "@/lib/import-export";
 import ImportExportButtons from "@/components/ui/ImportExportButtons";
 import { CustomSelect } from "@/components/ui/CustomSelect";
@@ -77,15 +78,6 @@ const EMPTY_FORM: HomeworkFormState = {
   status: "planning",
   notes: "",
 };
-
-function formatDisplayDate(value: string | null): string {
-  if (!value) return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return `${String(date.getDate()).padStart(2, "0")}-${String(
-    date.getMonth() + 1,
-  ).padStart(2, "0")}-${date.getFullYear()}`;
-}
 
 function getIconInfo(type: string): {
   icon: LucideIcon;
@@ -1171,7 +1163,6 @@ export default function HomeworkClient({
   const [homework, setHomework] = useState(() =>
     sortByDateDesc(initialHomework),
   );
-  const [isRefreshing, setIsRefreshing] = useState(false);
   const [isSpinning, setIsSpinning] = useState(false);
   const [search, setSearch] = useState("");
   const [groupFilter, setGroupFilter] = useState("all");
@@ -1264,7 +1255,6 @@ export default function HomeworkClient({
   const { add: notify } = useNotifications();
 
   const refreshHomework = useCallback(async () => {
-    setIsRefreshing(true);
     try {
       const res = await fetch("/api/homework");
       if (!res.ok) {
@@ -1274,8 +1264,6 @@ export default function HomeworkClient({
       setHomework(sortByDateDesc(data));
     } catch {
       notify("Failed to refresh homework", "error");
-    } finally {
-      setIsRefreshing(false);
     }
   }, [notify]);
 
@@ -1409,8 +1397,9 @@ export default function HomeworkClient({
   }
 
   async function handleImport(importedRows: Record<string, string>[]) {
+    let failed = 0;
     for (const row of importedRows) {
-      await fetch("/api/homework", {
+      const res = await fetch("/api/homework", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -1423,8 +1412,12 @@ export default function HomeworkClient({
           notes: row["Notes"] ?? row["notes"] ?? null,
         }),
       });
+      if (!res.ok) failed += 1;
     }
-    window.location.reload();
+    if (failed > 0) {
+      notify(`Failed to import ${failed} homework row(s)`, "error");
+    }
+    await refreshHomework();
   }
 
   return (

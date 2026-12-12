@@ -250,8 +250,9 @@ export default function LessonsClient({
   }
 
   async function handleImport(importedRows: Record<string, string>[]) {
+    let failed = 0;
     for (const row of importedRows) {
-      await fetch("/api/lessons", {
+      const res = await fetch("/api/lessons", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -260,8 +261,8 @@ export default function LessonsClient({
           type: row["Type"] ?? row["type"] ?? "",
           date:
             row["Date"] ?? row["date"] ?? new Date().toISOString().slice(0, 10),
-          status: row["Status"] ?? row["status"] ?? "planned",
-          hours: Number(row["Hours"] ?? row["hours"] ?? 1),
+          status: row["Status"] ?? row["status"] ?? "planning",
+          hours: Number(row["Hours"] ?? row["hours"] ?? 2),
           youtube_url: row["YouTube URL"] ?? row["youtube_url"] ?? null,
           has_homework:
             (row["Has Homework"] ?? row["has_homework"] ?? "false") === "true",
@@ -270,6 +271,10 @@ export default function LessonsClient({
           comment: row["Comment"] ?? row["comment"] ?? null,
         }),
       });
+      if (!res.ok) failed += 1;
+    }
+    if (failed > 0) {
+      notify(`Failed to import ${failed} lesson row(s)`, "error");
     }
     await fetchLessons();
   }

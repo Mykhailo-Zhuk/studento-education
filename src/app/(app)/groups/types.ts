@@ -1,5 +1,6 @@
 import { BookOpen, Sparkles, Terminal } from "lucide-react";
 import type { Group } from "@/lib/types";
+export { formatDisplayDate as formatDate } from "@/lib/format";
 
 export type LucideIcon = typeof Terminal;
 
@@ -42,24 +43,6 @@ export const GROUP_STATUSES = [
   "In progress",
   "Finished",
 ] as const;
-
-export function memberCount(members: string | null): number {
-  if (!members) return 0;
-  return members
-    .split(",")
-    .map((m) => m.trim())
-    .filter(Boolean).length;
-}
-
-export function formatDate(value: string | null): string {
-  if (!value) return "—";
-  const date = new Date(value);
-  return Number.isNaN(date.getTime())
-    ? value
-    : `${String(date.getDate()).padStart(2, "0")}-${String(
-        date.getMonth() + 1,
-      ).padStart(2, "0")}-${date.getFullYear()}`;
-}
 
 export type CellTooltip = {
   label: string;
@@ -105,12 +88,3 @@ export interface GroupFormState {
   telegram_url: string;
   notes: string;
 }
-
-export type WriteResult = { error: { message: string } | null };
-
-export type GroupsTable = {
-  update: (payload: Record<string, unknown>) => {
-    eq: (column: string, value: string) => Promise<WriteResult>;
-  };
-  insert: (payload: Record<string, unknown>) => Promise<WriteResult>;
-};

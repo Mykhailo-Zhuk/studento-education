@@ -22,7 +22,8 @@ export function downloadExcel(
   filename: string,
   sheetName = "Sheet1",
 ) {
-  const ws = XLSX.utils.aoa_to_sheet([headers, ...rows]);
+  const safeRows = rows.map((row) => row.map(sanitizeSpreadsheetCell));
+  const ws = XLSX.utils.aoa_to_sheet([headers, ...safeRows]);
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, sheetName);
   XLSX.writeFile(wb, `${filename}.xlsx`);
@@ -93,8 +94,19 @@ function splitCSVLine(line: string): string[] {
   return result;
 }
 
-function escapeCsvCell(value: string | number | boolean | null | undefined): string {
-  const str = value == null ? "" : String(value);
+export function sanitizeSpreadsheetCell(
+  value: string | number | boolean | null | undefined,
+): string | number | boolean {
+  if (value == null) return "";
+  if (typeof value === "string" && /^[=+\-@\t\r]/.test(value)) {
+    return `'${value}`;
+  }
+  return value;
+}
+
+export function escapeCsvCell(value: string | number | boolean | null | undefined): string {
+  const safe = sanitizeSpreadsheetCell(value);
+  const str = String(safe);
   if (str.includes(",") || str.includes('"') || str.includes("\n")) {
     return `"${str.replace(/"/g, '""')}"`;
   }

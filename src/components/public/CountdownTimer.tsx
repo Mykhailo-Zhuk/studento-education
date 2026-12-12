@@ -29,27 +29,23 @@ function getRemaining(expiresAt: string): {
 
 export default function CountdownTimer({ expiresAt }: CountdownTimerProps) {
   const [remaining, setRemaining] = useState(() => getRemaining(expiresAt));
-  const [expired, setExpired] = useState(false);
+  const isExpired = remaining.total <= 0;
 
   useEffect(() => {
-    if (remaining.total <= 0) {
-      setExpired(true);
-      return;
-    }
+    if (isExpired) return;
 
     const interval = setInterval(() => {
       const next = getRemaining(expiresAt);
       setRemaining(next);
       if (next.total <= 0) {
         clearInterval(interval);
-        setExpired(true);
       }
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [expiresAt, remaining.total]);
+  }, [expiresAt, isExpired]);
 
-  if (expired) {
+  if (isExpired) {
     return (
       <span className="text-error text-[13px] font-semibold whitespace-nowrap">
         Link expired

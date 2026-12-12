@@ -1,31 +1,20 @@
+import GroupView from "@/components/public/GroupView";
 import PublicTopBar from "@/components/public/PublicTopBar";
 import StudentView from "@/components/public/StudentView";
-import GroupView from "@/components/public/GroupView";
-import type { StudentBundle, GroupBundle } from "@/lib/types";
-import { headers } from "next/headers";
+import type { GroupBundle, StudentBundle } from "@/lib/types";
+import { loadPublicViewData } from "@/lib/view-data";
+
+export const dynamic = "force-dynamic";
 
 interface Params {
   params: Promise<{ token: string }>;
 }
 
-async function fetchData(token: string): Promise<StudentBundle | GroupBundle | null> {
-  try {
-    const h = await headers();
-    const host = h.get("host") ?? "localhost:3000";
-    const proto = h.get("x-forwarded-proto") ?? "http";
-    const res = await fetch(`${proto}://${host}/api/view/${token}`, { cache: "no-store" });
-    if (!res.ok) return null;
-    return res.json();
-  } catch {
-    return null;
-  }
-}
-
 export default async function ViewPage({ params }: Params) {
   const { token } = await params;
-  const data = await fetchData(token);
+  const result = await loadPublicViewData(token);
 
-  if (!data) {
+  if ("error" in result) {
     return (
       <div className="min-h-screen bg-bg-dark flex flex-col">
         <PublicTopBar />
@@ -41,6 +30,7 @@ export default async function ViewPage({ params }: Params) {
     );
   }
 
+  const data = result.data;
   const isGroup = "type" in data && (data as GroupBundle).type === "group";
   const expiresAt = isGroup
     ? (data as GroupBundle).expiresAt
@@ -52,7 +42,7 @@ export default async function ViewPage({ params }: Params) {
       {isGroup ? (
         <GroupView token={token} data={data as GroupBundle} />
       ) : (
-        <StudentView {...(data as StudentBundle)} />
+        <StudentView {...(data as StudentBundle)} shareToken={token} />
       )}
     </div>
   );

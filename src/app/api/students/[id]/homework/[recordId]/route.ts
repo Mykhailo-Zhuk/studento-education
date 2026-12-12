@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireAdminUser } from "@/lib/api-auth";
 import { getSupabaseAdmin, type AdminTable } from "@/lib/supabase-admin";
 import type { StudentHomeworkRecord } from "@/lib/types";
 
@@ -7,13 +8,22 @@ interface Params {
 }
 
 export async function DELETE(_req: Request, { params }: Params) {
+  const authError = await requireAdminUser();
+  if (authError) return authError;
+
   try {
-    const { recordId } = await params;
+    const { id, recordId } = await params;
+    if (!id || !recordId) {
+      return NextResponse.json(
+        { error: "student id and record id are required" },
+        { status: 400 },
+      );
+    }
     const supabase = getSupabaseAdmin();
     const table = supabase.from(
       "student_homework_records",
     ) as unknown as AdminTable<StudentHomeworkRecord>;
-    const { error } = await table.delete().eq("id", recordId);
+    const { error } = await table.delete().eq("id", recordId).eq("student_id", id);
 
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 400 });

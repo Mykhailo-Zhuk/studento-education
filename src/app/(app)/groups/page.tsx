@@ -18,7 +18,7 @@ import {
   type GroupRow,
   type MenuAnchor,
 } from "./types";
-import { Plus, UserPlus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { downloadJSON, downloadCSV, downloadExcel } from "@/lib/import-export";
 import ImportExportButtons from "@/components/ui/ImportExportButtons";
 
@@ -240,14 +240,15 @@ export default function GroupsPage() {
   }
 
   async function handleImport(importedRows: Record<string, string>[]) {
+    let failed = 0;
     for (const row of importedRows) {
-      await fetch("/api/groups", {
+      const res = await fetch("/api/groups", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: row["Name"] ?? row["name"] ?? "",
           type: row["Type"] ?? row["type"] ?? "",
-          status: row["Status"] ?? row["status"] ?? "active",
+          status: row["Status"] ?? row["status"] ?? "Not started",
           members: row["Members"] ?? row["members"] ?? null,
           started:
             row["Started"] ??
@@ -260,6 +261,10 @@ export default function GroupsPage() {
           notes: row["Notes"] ?? row["notes"] ?? null,
         }),
       });
+      if (!res.ok) failed += 1;
+    }
+    if (failed > 0) {
+      window.alert(`Failed to import ${failed} group row(s)`);
     }
     await fetchGroups();
   }
